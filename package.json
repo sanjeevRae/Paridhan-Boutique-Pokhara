@@ -1,0 +1,28 @@
+{
+  "name": "3-sisters-fashion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "3 Sisters Fashion Demo",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "playwright": "^1.64.1",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "dev": "next dev -p 3240",
+    "build": "next build --webpack",
+    "start": "next start -p 3240",
+    "test": "node scripts/storefront.test.mjs",
+    "assets": "node scripts/download-assets.mjs",
+    "content": "node scripts/build-content.mjs",
+    "mirror": "node scripts/mirror.mjs"
+  },
+  "type": "module"
+}

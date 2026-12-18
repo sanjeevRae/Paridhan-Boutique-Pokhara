@@ -1,0 +1,77 @@
+{
+ "redirects": {
+  "/collections/jacques": [
+   302,
+   "/collections/coats-jackets"
+  ],
+  "/collections/swimsuits-1": [
+   302,
+   "/collections/swimsuits"
+  ],
+  "/collections/summer-in-paris": [
+   302,
+   "/collections/summer-selection"
+  ],
+  "/collections/rouje-x-worishofer": [
+   302,
+   "/collections/shoes"
+  ],
+  "/collections/printed-skirt": [
+   302,
+   "/collections/women-printed-skirts"
+  ],
+  "/collections/wrap-skirt-for-women": [
+   302,
+   "/collections/women-wrap-skirts"
+  ],
+  "/collections/women-s-baguette-bag": [
+   302,
+   "/collections/bags"
+  ],
+  "/collections/jeans": [
+   302,
+   "/collections/denim"
+  ],
+  "/collections/women-s-bootcut-jeans": [
+   302,
+   "/collections/women-s-flare-jeans"
+  ],
+  "/collections/long-dress": [
+   302,
+   "/collections/maxi-dresses"
+  ],
+  "/collections/evening-dress": [
+   302,
+   "/collections/cocktail-dresses"
+  ],
+  "/collections/cocktail-dress": [
+   302,
+   "/collections/cocktail-dresses"
+  ],
+  "/collections/robes": [
+   302,
+   "/collections/dresses"
+  ],
+  "/collections/chemises": [
+   302,
+   "/collections/tops"
+  ],
+  "/collections/jupes": [
+   302,
+   "/collections/skirts"
+  ],
+  "/collections/blouses": [
+   302,
+   "/collections/tops"
+  ],
+  "/collections/manteaux": [
+   302,
+   "/collections/coats-jackets"
+  ],
+  "/collections/vestes": [
+   302,
+   "/collections/coats-jackets"
+  ]
+ },
+ "statusOverrides": {}
+}
