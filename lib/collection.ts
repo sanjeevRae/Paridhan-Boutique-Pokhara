@@ -96,11 +96,26 @@ function editorial($: CheerioAPI) {
 
 function productDetail($: CheerioAPI, piece: Piece) {
   const gallery = $(".product--template .product__gallery");
+  // Media order: photos with the video after the fifth photo, like the
+  // reference gallery (2 large, 3 small, video row, 3 small).
+  const media: ({ kind: "photo"; photo: (typeof piece.photos)[number] } | { kind: "video" })[] =
+    piece.photos.map((photo) => ({ kind: "photo" as const, photo }));
+  if (piece.video) media.splice(Math.min(5, media.length), 0, { kind: "video" });
   for (const selector of [".js-product-slide", ".product__photos-grid-item"]) {
+    // Clone gallery slots when a piece has more media than the template.
+    while (gallery.find(selector).length < media.length) {
+      gallery.find(selector).last().after(gallery.find(selector).last().clone());
+    }
     gallery.find(selector).each((i, el) => {
       const slide = $(el);
-      const photo = piece.photos[i];
-      if (!photo) { slide.remove(); return; }
+      const item = media[i];
+      if (!item) { slide.remove(); return; }
+      if (item.kind === "video" && piece.video) {
+        slide.removeAttr("data-fancybox data-src data-thumb");
+        slide.html(`<video src="${piece.video.src}" poster="${piece.video.poster}" autoplay muted loop playsinline preload="metadata" aria-label="${piece.name} video" style="width:100%;height:100%;object-fit:cover;display:block"></video>`);
+        return;
+      }
+      const photo = (item as { photo: (typeof piece.photos)[number] }).photo;
       const image = `<img src="${photo.src}" alt="${piece.name} — ${photo.view}" width="762" height="1016" loading="${i < 2 ? "eager" : "lazy"}">`;
       if (slide.find("video").length) {
         slide.removeClass("swiper-slide--video product__photos-grid-item--video");
@@ -133,7 +148,19 @@ function productDetail($: CheerioAPI, piece: Piece) {
   $(".product--template .product__breadcrumbs").removeAttr("itemscope itemtype").attr("aria-label", "Breadcrumb").html(`
     <li><a href="/" class="paridhan-home-link">Home</a></li>
     <li><a href="${collectionPath}">Bridal &amp; Groomwear</a></li>`);
-  $("head").append('<style>.product--template .product__breadcrumbs .paridhan-home-link{color:#171717;font-size:.75rem;font-weight:600;text-decoration:underline;text-underline-offset:.18em;padding-block:.35rem}</style>');
+  $("head").append(`<style>
+    .product--template .product__breadcrumbs .paridhan-home-link{color:#171717;font-size:.75rem;font-weight:600;text-decoration:underline;text-underline-offset:.18em;padding-block:.35rem}
+    @media(min-width:1024px){
+      .product--template .product__card{max-width:31rem;padding:2.5rem 2.75rem 3rem;margin-inline:auto}
+      .product--template .product__card .product__title{font-size:2.6rem;line-height:1.15;text-align:left;max-width:none;margin:0}
+      .product--template .product__intro{text-align:left;margin-top:1.1rem;font-size:.78rem;letter-spacing:.09em}
+      .product--template .paridhan-product-info p{font-size:1.02rem;line-height:1.75;margin:1.1rem 0 1.6rem;color:#2b2b2b}
+      .product--template .paridhan-enquiry{display:block;width:100%;text-align:center;padding:1.05rem 1.5rem;font-size:.82rem;letter-spacing:.08em}
+      .product--template .product__accordions{margin-top:2.2rem}
+      .product--template .product__accordion-title{padding-block:1.15rem;font-size:.82rem;letter-spacing:.08em}
+      .product--template .product__accordion-content{font-size:.98rem;line-height:1.75;padding-bottom:1.4rem}
+    }
+  </style>`);
   $(".product--template .nosto_product,.product--template .nosto_sku,script.js-product-json").remove();
   $(".main .section--faq").remove();
   $("head title").first().text(piece.name + " | " + brandName);

@@ -8,6 +8,7 @@ export type Piece = {
   color: string;
   description: string;
   photos: readonly { src: string; view: string }[];
+  video?: { src: string; poster: string };
 };
 
 const photo = (filename: string, view: string) => ({ src: "/editorial/" + filename + ".webp", view });
@@ -20,11 +21,18 @@ export const peach: Piece = {
   photos: [photo("dress-1", "Couple portrait"), photo("dress-2", "Ceremony"), photo("dress-3", "Embroidery detail"), photo("dress-4", "Side view")],
 };
 export const redGold: Piece = {
-  slug: "red-and-gold-bridal-ensemble",
-  name: "Red and Gold Bridal Ensemble",
-  color: "Deep red and gold",
-  description: "A deep red bridal ensemble with a wide gold embroidered border, a coordinating blouse and a matching potli bag.",
-  photos: [photo("look-1", "Full-length portrait")],
+  slug: "traditional-newari-dress",
+  name: "Traditional Newari Dress",
+  color: "Black and red",
+  description: "A traditional Newari dress in black with woven pattern, red waistband and red hem, styled with a red bead necklace and gold bangles.",
+  photos: [
+    photo("newari-1", "Front view"), photo("newari-2", "Back view in motion"),
+    photo("newari-3", "Bodice and necklace detail"), photo("newari-4", "Full-length portrait"),
+    photo("newari-5", "Side view"), photo("newari-6", "Walking view"),
+    photo("newari-7", "Waistband detail"), photo("newari-8", "Back view"),
+    photo("newari-9", "Dress front"),
+  ],
+  video: { src: "/editorial/newari-video.mp4", poster: "/editorial/newari-video-poster.jpg" },
 };
 export const scarlet: Piece = {
   slug: "scarlet-embroidered-bridal-sari",
