@@ -42,7 +42,7 @@ try {
   assert.equal(home(".hero--top-page img.hero__still").length, 2);
   assert.equal(home(".main .hero").length, 2);
   assert.equal(home(".main .section--products").first().find(".product--teaser").length, 8);
-  assert.equal(home('.main img[src^="/editorial/sport-"]').length, 14);
+  assert.equal(home('.main img[src^="/editorial/sport-"]').length, 0);
   assert.equal(home('.main img[src^="/collection/"]').length, 16);
   const seen = new Set();
   home(".main .product--teaser").each((_, el) => {

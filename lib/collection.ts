@@ -76,17 +76,29 @@ function editorial($: CheerioAPI) {
     });
   }
   const images = [
-    ["#block-magazine_RncchR", "gift", ivory],
+    ["#block-magazine_RncchR", "saree-6", ivory],
     ["#block-magazine_8YJwPY", "saree-magazine", ivory],
     ["[id$=__hero_8LJJrH] .hero", "edit", null],
     [".main .section--three-four-columns a[href='/collections/dresses']", "dress", scarlet],
-    [".main .section--three-four-columns a[href='/collections/bags']", "bags", redGold],
-    [".main .section--three-four-columns a[href='/collections/skirts']", "skirts", veil],
-    [".main .section--three-four-columns a[href='/collections/coats-jackets']", "coats", ivory],
+    [".main .section--three-four-columns a[href='/collections/bags']", "lenga-1", scarlet],
+    [".main .section--three-four-columns a[href='/collections/skirts']", "saree-1", ivory],
+    [".main .section--three-four-columns a[href='/collections/coats-jackets']", "newari-1", redGold],
   ] as const;
   $("#block-magazine_8YJwPY").find("*").addBack().contents().filter((_, el) =>
     el.type === "text" && /dresses/i.test((el as { data?: string }).data ?? ""),
   ).each((_, el) => { (el as { data: string }).data = (el as { data: string }).data.replace(/dresses/i, "Saree Set"); });
+  for (const [selector, label] of [
+    [".main .section--three-four-columns a[href='/collections/bags']", "Lenga"],
+    [".main .section--three-four-columns a[href='/collections/skirts']", "Saree"],
+    [".main .section--three-four-columns a[href='/collections/coats-jackets']", "Traditional Dress"],
+  ] as const) {
+    $(selector).find("*").addBack().contents().filter((_, el) =>
+      el.type === "text" && /bags|skirts|coats/i.test((el as { data?: string }).data ?? ""),
+    ).each((_, el) => {
+      (el as { data: string }).data = (el as { data: string }).data
+        .replace(/coats\s*&\s*jackets/i, label).replace(/bags|skirts/i, label);
+    });
+  }
   for (const [selector, name, piece] of images) {
     const link = $(selector);
     const src = "/editorial/" + name + ".webp";
@@ -150,7 +162,7 @@ function productDetail($: CheerioAPI, piece: Piece) {
   $(".product__sticky-bar-inner").append(cta);
   $(".product--template .product__breadcrumbs").removeAttr("itemscope itemtype").attr("aria-label", "Breadcrumb").html(`
     <li><a href="/" class="paridhan-home-link">Home</a></li>
-    <li><a href="${collectionPath}">Bridal &amp; Groomwear</a></li>`);
+    <li><a href="${collectionPath}">Bridal Collection</a></li>`);
   $("head").append(`<style>
     .product--template .product__breadcrumbs .paridhan-home-link{color:#171717;font-size:.75rem;font-weight:600;text-decoration:underline;text-underline-offset:.18em;padding-block:.35rem}
     @media(min-width:1024px){
@@ -201,8 +213,8 @@ export function applyCollection($: CheerioAPI, piece?: Piece) {
       "content", "Explore custom bridalwear and groomwear from Paridhan Boutique Pokhara.",
     );
     const occasion = $(".main .section--products").last();
-    occasion.find(".section__title").text("Bridal & Groomwear");
-    covers($, occasion, occasionPieces, "sport");
+    occasion.find(".section__title").text("Bridal Collection");
+    covers($, occasion, occasionPieces);
   } else if ($("body").hasClass("template-product") && piece) {
     productDetail($, piece);
     const related = $(".main .section--products").first().attr("id", "paridhan-related");
