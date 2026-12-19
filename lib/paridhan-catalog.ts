@@ -14,11 +14,17 @@ export type Piece = {
 const photo = (filename: string, view: string) => ({ src: "/editorial/" + filename + ".webp", view });
 
 export const peach: Piece = {
-  slug: "peach-embroidered-bridal-ensemble",
-  name: "Peach Embroidered Bridal Ensemble",
-  color: "Peach",
-  description: "A peach bridal ensemble with delicate embroidery and a sheer drape, photographed during a wedding ceremony.",
-  photos: [photo("dress-1", "Couple portrait"), photo("dress-2", "Ceremony"), photo("dress-3", "Embroidery detail"), photo("dress-4", "Side view")],
+  slug: "purple-lilac-lehenga",
+  name: "Purple & Lilac Lehenga",
+  color: "Purple and lilac",
+  description: "A purple and lilac lehenga with floral embroidery and sequin detailing, a sweetheart-neckline blouse and a sheer lilac dupatta with pearl tassel edging.",
+  photos: [
+    photo("purple-1", "Front view"), photo("purple-2", "Side view"),
+    photo("purple-3", "Back view"), photo("purple-4", "Full-length portrait"),
+    photo("purple-5", "Blouse detail"), photo("purple-6", "Seated portrait"),
+    photo("purple-7", "Embroidery detail"), photo("purple-8", "Courtyard portrait"),
+  ],
+  video: { src: "/editorial/purple-video.mp4", poster: "/editorial/purple-video-poster.jpg" },
 };
 export const redGold: Piece = {
   slug: "traditional-newari-dress",

@@ -11,7 +11,7 @@ const product = "/products/";
 const pieces = [
   ["traditional-newari-dress", "Traditional Newari Dress", "/editorial/newari-1.webp", 9],
   ["scarlet-embroidered-bridal-sari", "Scarlet Embroidered Bridal Sari", "/editorial/look-2.webp", 1],
-  ["peach-embroidered-bridal-ensemble", "Peach Embroidered Bridal Ensemble", "/editorial/dress-1.webp", 4],
+  ["purple-lilac-lehenga", "Purple & Lilac Lehenga", "/editorial/purple-1.webp", 8],
   ["ivory-groomwear-with-embroidered-shawl", "Ivory Groomwear with Embroidered Shawl", "/editorial/look-3.webp", 1],
   ["red-bridal-drape-with-gold-hem", "Red Bridal Drape with Gold Hem", "/editorial/look-4.webp", 1],
 ];
@@ -76,7 +76,7 @@ try {
     assert.equal($('meta[property="og:image"]').attr("content"), image);
     assert.equal($(".product__gallery img").first().attr("src"), image);
     assert.equal($(".product__gallery img").length, 2 * count);
-    assert.equal($(".product__gallery video").length, slug === "traditional-newari-dress" ? 2 : 0);
+    assert.equal($(".product__gallery video").length, ["traditional-newari-dress", "purple-lilac-lehenga"].includes(slug) ? 2 : 0);
     assert.equal($(".product__form form,form[action='/cart/add']").length, 0);
     assert.match($(".product__form .paridhan-enquiry").attr("href"), /^https:\/\/wa\.me\/9779813113099\?text=/);
     assert.ok(decodeURIComponent($(".product__form .paridhan-enquiry").attr("href")).includes(name));
@@ -153,7 +153,7 @@ try {
       await page.keyboard.press("Escape");
     }
     await click('header [data-trigger="search"]:visible');
-    await page.fill(".js-predictive-search-input", "peach");
+    await page.fill(".js-predictive-search-input", "purple");
     const suggestion = page.locator(".drawer__suggestions-grid a.product__image").first();
     await suggestion.waitFor();
     assert.equal(await suggestion.getAttribute("href"), peachPath);
