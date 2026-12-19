@@ -10,7 +10,7 @@ const baseURL = "http://127.0.0.1:" + port;
 const product = "/products/";
 const pieces = [
   ["traditional-newari-dress", "Traditional Newari Dress", "/editorial/newari-1.webp", 9],
-  ["scarlet-embroidered-bridal-sari", "Scarlet Embroidered Bridal Sari", "/editorial/look-2.webp", 1],
+  ["red-lenga-set", "Red Lenga Set", "/editorial/lenga-1.webp", 9],
   ["purple-lilac-lehenga", "Purple & Lilac Lehenga", "/editorial/purple-1.webp", 9],
   ["saree-set", "Saree Set", "/editorial/saree-1.webp", 9],
   ["royal-blue-saree", "Royal Blue Saree", "/editorial/blue-1.webp", 9],
@@ -76,7 +76,7 @@ try {
     assert.equal($('meta[property="og:image"]').attr("content"), image);
     assert.equal($(".product__gallery img").first().attr("src"), image);
     assert.equal($(".product__gallery img").length, 2 * count);
-    assert.equal($(".product__gallery video").length, ["traditional-newari-dress", "purple-lilac-lehenga", "saree-set", "royal-blue-saree"].includes(slug) ? 2 : 0);
+    assert.equal($(".product__gallery video").length, ["traditional-newari-dress", "purple-lilac-lehenga", "saree-set", "royal-blue-saree", "red-lenga-set"].includes(slug) ? 2 : 0);
     assert.equal($(".product__form form,form[action='/cart/add']").length, 0);
     assert.match($(".product__form .paridhan-enquiry").attr("href"), /^https:\/\/wa\.me\/9779813113099\?text=/);
     assert.ok(decodeURIComponent($(".product__form .paridhan-enquiry").attr("href")).includes(name));

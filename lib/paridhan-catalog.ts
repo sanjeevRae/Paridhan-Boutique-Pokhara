@@ -41,11 +41,17 @@ export const redGold: Piece = {
   video: { src: "/editorial/newari-video.mp4", poster: "/editorial/newari-video-poster.jpg" },
 };
 export const scarlet: Piece = {
-  slug: "scarlet-embroidered-bridal-sari",
-  name: "Scarlet Embroidered Bridal Sari",
-  color: "Scarlet",
-  description: "A scarlet bridal sari with floral embroidery along the drape and an embroidered blouse with sheer sleeves.",
-  photos: [photo("look-2", "Full-length portrait")],
+  slug: "red-lenga-set",
+  name: "Red Lenga Set",
+  color: "Deep red",
+  description: "A deep red lenga set covered in shimmering sequin work, with a sweetheart-neckline blouse, sheer embellished sleeves and an open back with dori tassels. The flared skirt pairs with a sheer dupatta finished with a pearl-edged border and hanging latkans. Made for weddings, receptions and festive celebrations. Enquire on WhatsApp for price, colour options and custom stitching.",
+  photos: [
+    photo("lenga-1", "Front view"), photo("lenga-2", "Open back view"),
+    photo("lenga-3", "Seated portrait"), photo("lenga-4", "Blouse detail"),
+    photo("lenga-5", "Full-length portrait"), photo("lenga-6", "Dupatta detail"),
+    photo("lenga-7", "Twirl view"), photo("lenga-8", "Sequin detail"), photo("lenga-9", "Flat lay"),
+  ],
+  video: { src: "/editorial/lenga-video.mp4", poster: "/editorial/lenga-video-poster.jpg" },
 };
 export const ivory: Piece = {
   slug: "saree-set",
