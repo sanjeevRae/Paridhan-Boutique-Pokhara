@@ -84,6 +84,7 @@ function editorial($: CheerioAPI) {
     [".main .section--three-four-columns a[href='/collections/skirts']", "saree-1", ivory],
     [".main .section--three-four-columns a[href='/collections/coats-jackets']", "newari-1", redGold],
   ] as const;
+  $(".hero__title").filter((_, el) => $(el).text().trim().toLowerCase() === "the edit").text("The Wedding Dress");
   $("#block-magazine_8YJwPY").find("*").addBack().contents().filter((_, el) =>
     el.type === "text" && /dresses/i.test((el as { data?: string }).data ?? ""),
   ).each((_, el) => { (el as { data: string }).data = (el as { data: string }).data.replace(/dresses/i, "Saree Set"); });
