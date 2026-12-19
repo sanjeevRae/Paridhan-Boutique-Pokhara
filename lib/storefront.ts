@@ -1,15 +1,16 @@
 import { applyCollection, productPath } from "./collection";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { load, type CheerioAPI } from "cheerio/slim";
 import { english, localizeProduct, npr } from "./locale";
 
 const brand = "3 Sisters Fashion";
-const monogram = readFileSync(join(process.cwd(), "public/monogram.svg"), "utf8");
-const logo = `<svg viewBox="0 0 320 130" role="img" aria-label="${brand}" fill="currentColor">
-  ${monogram.replace("<svg ", '<svg x="131" y="0" width="58" height="79" ')}
-  <text x="160" y="111" text-anchor="middle" font-family="Times New Roman,serif" font-size="46" letter-spacing="-1">3SISTERS</text>
-  <text x="160" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.7">FASHION COLLECTION</text></svg>`;
+const logoName = "Paridhan Boutique Pokhara";
+const logoPath = "/paridhan/logo.png";
+const logo = `<svg viewBox="0 0 320 130" role="img" aria-label="${logoName}">
+  <rect x="70" width="180" height="130" rx="5" fill="white"></rect>
+  <svg x="75" width="170" height="130" viewBox="479 137 1090 840" overflow="hidden">
+    <image href="${logoPath}" width="2048" height="1229"></image>
+  </svg>
+</svg>`;
 
 const categories = [
   ["all", "Shop all"],
@@ -77,7 +78,7 @@ function navigation($: CheerioAPI) {
   $(".header__markets, .markets-select--header, .desktop-localization-wrapper").remove();
   // The archived search and bag drawers have a second slot for a sister label.
   $(".drawer__title--logos .drawer__logo-lfer").remove();
-  $(".header__logo,.offcanvas__header-logo,.drawer__logo-rouje").html(logo).attr("title", brand);
+  $(".header__logo,.offcanvas__header-logo,.drawer__logo-rouje").html(logo).attr("title", logoName);
   $(".wishlist-header-link a").attr("href", "/pages/wishlist");
 }
 
@@ -163,7 +164,8 @@ export function storefront(html: string): string {
         : english(pageTitle).replace(/Rouje/gi, brand) + " | " + brand,
     );
     $("link[hreflang]").remove();
-    $("head").append('<link rel="icon" href="/monogram.svg">');
+    $("head link[rel=icon],head link[rel='shortcut icon'],head link[rel=apple-touch-icon]").remove();
+    $("head").append(`<link rel="icon" href="${logoPath}">`);
     $(".main > .visually-hidden")
       .filter((_, x) => $(x).text().trim() === "Rouje Paris")
       .text(brand);
