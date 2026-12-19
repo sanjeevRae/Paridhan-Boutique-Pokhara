@@ -62,11 +62,17 @@ export const ivory: Piece = {
   video: { src: "/editorial/saree-video.mp4", poster: "/editorial/saree-video-poster.jpg" },
 };
 export const veil: Piece = {
-  slug: "red-bridal-drape-with-gold-hem",
-  name: "Red Bridal Drape with Gold Hem",
-  color: "Red and gold",
-  description: "A red bridal look with a sheer veil and gold embroidery along the hem of the drape.",
-  photos: [photo("look-4", "Seated portrait")],
+  slug: "royal-blue-saree",
+  name: "Royal Blue Saree",
+  color: "Royal blue",
+  description: "A royal blue saree with a flowing sheer drape and delicate sequin vine embroidery across the pallu. The satin blouse has sheer full sleeves, a sweetheart neckline and an open back with lace-up dori and tassels. Elegant for receptions, parties and festive evenings. Enquire on WhatsApp for price, colour options and custom stitching.",
+  photos: [
+    photo("blue-1", "Front view"), photo("blue-2", "Blouse and embroidery detail"),
+    photo("blue-3", "Open back view"), photo("blue-4", "Seated portrait"),
+    photo("blue-5", "Back drape view"), photo("blue-6", "Walking view"),
+    photo("blue-7", "Drape in motion"), photo("blue-8", "Seated on bench"),
+    photo("blue-9", "Flat lay"),
+  ],
 };
 
 export const pieces = [redGold, scarlet, peach, ivory, veil] as const;

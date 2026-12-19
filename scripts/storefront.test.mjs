@@ -13,7 +13,7 @@ const pieces = [
   ["scarlet-embroidered-bridal-sari", "Scarlet Embroidered Bridal Sari", "/editorial/look-2.webp", 1],
   ["purple-lilac-lehenga", "Purple & Lilac Lehenga", "/editorial/purple-1.webp", 9],
   ["saree-set", "Saree Set", "/editorial/saree-1.webp", 9],
-  ["red-bridal-drape-with-gold-hem", "Red Bridal Drape with Gold Hem", "/editorial/look-4.webp", 1],
+  ["royal-blue-saree", "Royal Blue Saree", "/editorial/blue-1.webp", 9],
 ];
 const byPath = new Map(pieces.map(([slug, name]) => [product + slug, name]));
 const peachPath = product + pieces[2][0];
