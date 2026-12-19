@@ -1,5 +1,5 @@
 import { legacyProductPath } from "@/lib/collection";
-import { collectionPath, peach, piecePath } from "@/lib/paridhan-catalog";
+import { brandName, collectionPath, peach, piecePath } from "@/lib/paridhan-catalog";
 import { money } from "@/lib/locale";
 import { NextRequest } from "next/server";
 import crypto from "node:crypto";
@@ -76,8 +76,8 @@ export async function GET(req: NextRequest) {
   }
   if (pathname.startsWith("/checkout") || pathname.startsWith("/checkouts")) {
     return new Response(`<!doctype html><html lang="en-NP"><head><meta charset="utf-8">
-      <title>Checkout | 3 Sisters Fashion</title><style>body{font-family:Georgia,serif;background:#fbf7f3;color:#1a1a1a;display:grid;place-items:center;min-height:100vh;margin:0}main{text-align:center;max-width:34rem;padding:2rem}a{color:inherit}</style></head>
-      <body><main><h1>3 Sisters Fashion</h1><p>Checkout is disabled in this demo. No order was placed.</p>
+      <title>Checkout | ${brandName}</title><style>body{font-family:Georgia,serif;background:#fbf7f3;color:#1a1a1a;display:grid;place-items:center;min-height:100vh;margin:0}main{text-align:center;max-width:34rem;padding:2rem}a{color:inherit}</style></head>
+      <body><main><h1>${brandName}</h1><p>Checkout is disabled in this demo. No order was placed.</p>
       <p><a href="/#cart">Return to bag</a> · <a href="/">Home</a></p></main></body></html>`,
       { headers: HTML });
   }

@@ -91,6 +91,20 @@ try {
     });
   }
 
+  // No page may show the source brand or the earlier demo brand.
+  for (const path of ["/", "/account/login", "/account/register", "/checkout",
+    "/policies/privacy-policy", "/policies/terms-of-service",
+    "/policies/shipping-policy", "/policies/refund-policy", peachPath]) {
+    const page = load(await (await fetch(baseURL + path)).text());
+    page("script,style").remove();
+    assert.doesNotMatch(page("body").text(), /Rouje|3 Sisters|shopify/i, path);
+  }
+  const checkout = load(await (await fetch(baseURL + "/checkout")).text());
+  assert.equal(checkout("title").text(), "Checkout | Paridhan Boutique Pokhara");
+  const privacy = await (await fetch(baseURL + "/policies/privacy-policy")).text();
+  assert.match(privacy, /paridhan-policy__body/);
+  assert.doesNotMatch(privacy, /shopify-policy/);
+
   const results = await (await fetch(baseURL + "/search/suggest.json?q=ivory")).json();
   assert.equal(results.resources.results.products[0].url, product + pieces[3][0]);
 

@@ -1,8 +1,8 @@
 {
-  "name": "3-sisters-fashion",
+  "name": "paridhan-boutique-pokhara",
   "version": "0.1.0",
   "private": true,
-  "description": "3 Sisters Fashion Demo",
+  "description": "Paridhan Boutique Pokhara Demo",
   "dependencies": {
     "cheerio": "^1.2.0",
     "next": "^16.0.0",

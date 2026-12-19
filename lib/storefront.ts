@@ -25,7 +25,24 @@ const brandStyles = `<style>
   .section-addresses .section-addresses__address-content{max-width:18rem;font-size:.8125rem;text-transform:none;letter-spacing:normal;line-height:1.45}
   .section-addresses__address-content a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.15em}
   .paridhan-contact-line{display:block;margin-top:.3rem}
+  .paridhan-policy__container{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+  .paridhan-policy__title{text-align:center}
 </style>`;
+
+// Archived pages still carry the source brand and the earlier demo brand in
+// visible text (logo labels, newsletter line, size notes). Rename at the
+// display boundary so no page shows another shop's name.
+function brandText(text: string): string {
+  return text
+    .replace(/Les Filles en Rouje logo/gi, "")
+    .replace(/Rouje Paris logo/gi, brand + " logo")
+    .replace(/3 Sisters Fashion/gi, brand)
+    .replace(/Les Filles en Rouje/gi, brand)
+    .replace(/Rouje Paris/gi, brand)
+    .replace(/size (\d+) Rouje/gi, "size $1")
+    .replace(/[\w.+-]+@rouje\.com/gi, boutiqueContact.email)
+    .replace(/\bRouje\b/gi, "Paridhan");
+}
 
 const categories = [
   [collectionPath, "Shop all"],
@@ -132,7 +149,7 @@ function themeSettings(script: string) {
       /cartDelivery:\s*\{[^}]*\}/,
       `cartDelivery: {amount:${npr(25000)},message:"Spend [amount] more for free delivery",success:"Free delivery"}`,
     )
-    .replace(/shopName: "[^"]+"/, 'shopName: "3 Sisters Fashion"')
+    .replace(/shopName: "[^"]+"/, `shopName: "${brand}"`)
     .replace('shopMarket: "fr"', 'shopMarket: "np"')
     .replace('shopMarketCountries: ["fr"]', 'shopMarketCountries: ["np"]')
     .replace(/moneyFormat: "[^"]*"/, 'moneyFormat: "Rs. {{ amount }}"')
@@ -188,13 +205,35 @@ export function storefront(html: string, piece?: Piece): string {
   $("*").each((_, el) => {
     if (el.type !== "tag" || ["svg", "noscript", "template"].includes(el.name)) return;
     for (const key of attributes) {
-      if (el.attribs[key]) el.attribs[key] = english(el.attribs[key]);
+      if (el.attribs[key]) el.attribs[key] = brandText(english(el.attribs[key]));
     }
     for (const child of el.children) {
-      if (child.type === "text" && /[a-zA-ZÀ-ÿ€]/.test(child.data)) child.data = english(child.data);
+      if (child.type === "text" && /[a-zA-ZÀ-ÿ€]/.test(child.data))
+        child.data = brandText(english(child.data));
     }
   });
+  $(".form__mentions")
+    .filter((_, el) => $(el).text().includes("Conformément"))
+    .text(
+      `You may ask us to access, correct or delete your personal data by emailing ${boutiqueContact.email}.`,
+    );
+  // Archived policy pages are another shop's legal text (foreign addresses
+  // and law). Show a short demo notice with the boutique's real contact
+  // details instead of renaming that text as if it were Paridhan's policy.
+  const policyBody = $(".shopify-policy__body");
+  if (policyBody.length) {
+    const c = boutiqueContact;
+    policyBody.html(
+      `<p>This is a demo storefront for ${brand}. Online orders are not taken here yet.</p>` +
+        `<p>For our current policy details, please contact us at ${c.area}, ` +
+        `call <a href="tel:${c.phone}">${c.phoneLabel}</a>, ` +
+        `message us on <a href="${c.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>, ` +
+        `or email <a href="mailto:${c.email}">${c.email}</a>.</p>`,
+    );
+  }
   applyCollection($, piece);
-  // Rename archived platform section markers to Paridhan markers.
-  return $.html().replaceAll("shopify-section", "paridhan-section");
+  // Rename archived platform section and policy markers to Paridhan markers.
+  return $.html()
+    .replaceAll("shopify-section", "paridhan-section")
+    .replaceAll("shopify-policy", "paridhan-policy");
 }
