@@ -79,25 +79,26 @@ function editorial($: CheerioAPI) {
     ["#block-magazine_RncchR", "saree-6", ivory],
     ["#block-magazine_8YJwPY", "saree-magazine", ivory],
     ["[id$=__hero_8LJJrH] .hero", "edit", null],
-    [".main .section--three-four-columns a[href='/collections/dresses']", "dress", scarlet],
-    [".main .section--three-four-columns a[href='/collections/bags']", "lenga-1", scarlet],
-    [".main .section--three-four-columns a[href='/collections/skirts']", "saree-1", ivory],
-    [".main .section--three-four-columns a[href='/collections/coats-jackets']", "newari-1", redGold],
+    ["a[href='/collections/dresses']", "saree-1", ivory],
+    ["a[href='/collections/bags']", "lenga-1", scarlet],
+    ["a[href='/collections/skirts']", "saree-1", ivory],
+    ["a[href='/collections/coats-jackets']", "newari-1", redGold],
   ] as const;
   $(".hero__title").filter((_, el) => $(el).text().trim().toLowerCase() === "the edit").text("The Wedding Dress");
   $("#block-magazine_8YJwPY").find("*").addBack().contents().filter((_, el) =>
     el.type === "text" && /dresses/i.test((el as { data?: string }).data ?? ""),
   ).each((_, el) => { (el as { data: string }).data = (el as { data: string }).data.replace(/dresses/i, "Saree Set"); });
   for (const [selector, label] of [
-    [".main .section--three-four-columns a[href='/collections/bags']", "Lenga"],
-    [".main .section--three-four-columns a[href='/collections/skirts']", "Saree"],
-    [".main .section--three-four-columns a[href='/collections/coats-jackets']", "Traditional Dress"],
+    ["a[href='/collections/dresses']", "Saree"],
+    ["a[href='/collections/bags']", "Lenga"],
+    ["a[href='/collections/skirts']", "Saree"],
+    ["a[href='/collections/coats-jackets']", "Traditional Dress"],
   ] as const) {
     $(selector).find("*").addBack().contents().filter((_, el) =>
-      el.type === "text" && /bags|skirts|coats/i.test((el as { data?: string }).data ?? ""),
+      el.type === "text" && /dresses|bags|skirts|coats/i.test((el as { data?: string }).data ?? ""),
     ).each((_, el) => {
       (el as { data: string }).data = (el as { data: string }).data
-        .replace(/coats\s*&\s*jackets/i, label).replace(/bags|skirts/i, label);
+        .replace(/coats(\s*&\s*jackets)?/i, label).replace(/dresses|bags|skirts/i, label);
     });
   }
   for (const [selector, name, piece] of images) {
