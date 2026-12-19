@@ -59,8 +59,7 @@ function navigation($: CheerioAPI) {
   const groups = [
     ["Shop", [0]],
     ["Bridal wear", [1, 2, 3]],
-    ["Groomwear", [4]],
-    ["Veils & drapes", [5]],
+    ["Sarees", [4, 5]],
   ] as const;
   columns.find(".megaroll__col--links").each((i, el) => {
     if (i >= groups.length) { $(el).remove(); return; }
@@ -70,7 +69,9 @@ function navigation($: CheerioAPI) {
       '<ul class="megaroll__col-links">' + indices.map((index) => "<li>" + links[index] + "</li>").join("") + "</ul>",
     );
   });
-  desktop.find(".megaroll__col--push").attr("href", "/collections/all");
+  desktop.find(".megaroll__col--push").attr("href", "/collections/all")
+    .find("img").attr({ src: "/editorial/menu-shop.webp", alt: "Red embroidered saree", width: "600", height: "900" })
+    .removeAttr("srcset data-src data-widths data-ratio data-sizes").removeClass("lazyload").css("object-position", "top");
 
   const mobile = $(".offcanvas__navs");
   mobile.children("nav").each((_, nav) => {
