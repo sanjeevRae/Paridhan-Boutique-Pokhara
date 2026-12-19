@@ -77,13 +77,16 @@ function editorial($: CheerioAPI) {
   }
   const images = [
     ["#block-magazine_RncchR", "gift", ivory],
-    ["#block-magazine_8YJwPY", "dress", scarlet],
+    ["#block-magazine_8YJwPY", "saree-magazine", ivory],
     ["[id$=__hero_8LJJrH] .hero", "edit", null],
     [".main .section--three-four-columns a[href='/collections/dresses']", "dress", scarlet],
     [".main .section--three-four-columns a[href='/collections/bags']", "bags", redGold],
     [".main .section--three-four-columns a[href='/collections/skirts']", "skirts", veil],
     [".main .section--three-four-columns a[href='/collections/coats-jackets']", "coats", ivory],
   ] as const;
+  $("#block-magazine_8YJwPY").find("*").addBack().contents().filter((_, el) =>
+    el.type === "text" && /dresses/i.test((el as { data?: string }).data ?? ""),
+  ).each((_, el) => { (el as { data: string }).data = (el as { data: string }).data.replace(/dresses/i, "Saree Set"); });
   for (const [selector, name, piece] of images) {
     const link = $(selector);
     const src = "/editorial/" + name + ".webp";
