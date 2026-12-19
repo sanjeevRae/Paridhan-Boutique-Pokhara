@@ -28,6 +28,16 @@ try {
   }
   const home = load(await (await fetch(baseURL)).text());
   assert.equal(home("title").first().text(), "Paridhan Boutique Pokhara");
+  const footerSocials = ["https://www.facebook.com/paridhan77/", "https://www.instagram.com/paridhanboutiquepokhara/"];
+  assert.deepEqual(home("footer .paridhan-social").map((_, el) => home(el).attr("href")).get(), footerSocials);
+  assert.deepEqual(home(".offcanvas .paridhan-social").map((_, el) => home(el).attr("href")).get(), footerSocials);
+  assert.match(home(".section-addresses").text(), /Siddhartha Maarga, Pokhara 33700, Nepal/);
+  assert.equal(home(".section-addresses__cta").attr("href"), "https://wa.me/9779813113099");
+  for (const href of ["https://maps.app.goo.gl/LQKJudRekMGgLJWG8?g_st=ipc", "tel:+9779856072355", "mailto:paridhanboutiquestore@gmail.com"]) {
+    assert.equal(home(`.section-addresses a[href="${href}"]`).length, 1);
+  }
+  assert.doesNotMatch(home("a[href]").map((_, el) => home(el).attr("href")).get().join(" "), /9851352207|3sisterfashioncollection|instagram\.com\/rouje|facebook\.com\/roujejeannedamas/);
+
   assert.equal(home(".hero--top-page video, .hero--top-page source").length, 0);
   assert.equal(home(".hero--top-page img.hero__still").length, 2);
   assert.equal(home(".main .hero").length, 2);
@@ -97,6 +107,15 @@ try {
     await page.route("**/*", (r) => r.request().url().startsWith(baseURL + "/") ? r.continue() : r.abort());
     const click = (selector) => page.locator(selector).first().click();
     await page.goto("/");
+    const logo = page.locator(".header__logo .paridhan-logo:visible").first();
+    await logo.waitFor();
+    assert.ok((await logo.boundingBox()).width >= 110);
+    assert.equal(await logo.locator("image").first().getAttribute("href"), "/paridhan/logo.png");
+    const contact = page.locator(".section-addresses .section-addresses__cta");
+    await contact.scrollIntoViewIfNeeded();
+    assert.equal(await contact.getAttribute("href"), "https://wa.me/9779813113099");
+    assert.equal(await page.locator("footer a.paridhan-social", { hasText: "Instagram" }).isVisible(), true);
+    await page.evaluate(() => scrollTo(0, 0));
     const still = page.locator(".hero--top-page img.hero__still:visible");
     await still.waitFor();
     await still.evaluate((img) => img.decode());

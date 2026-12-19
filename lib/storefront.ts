@@ -2,16 +2,30 @@ import { applyCollection } from "./collection";
 import { brandName, collectionPath, pieces, piecePath, type Piece } from "./paridhan-catalog";
 import { load, type CheerioAPI } from "cheerio/slim";
 import { english, npr } from "./locale";
+import { boutiqueContact } from "./paridhan-contact";
 
 const brand = brandName;
 const logoName = "Paridhan Boutique Pokhara";
 const logoPath = "/paridhan/logo.png";
-const logo = `<svg viewBox="0 0 320 130" role="img" aria-label="${logoName}">
-  <rect x="70" width="180" height="130" rx="5" fill="white"></rect>
-  <svg x="75" width="170" height="130" viewBox="479 137 1090 840" overflow="hidden">
+// Use the boutique's original artwork and lettering in a compact horizontal lockup.
+const logo = `<svg class="paridhan-logo" viewBox="0 0 288 82" role="img" aria-label="${logoName}">
+  <rect x="1" y="1" width="286" height="80" rx="10" fill="#fff" stroke="#e6d9d4" stroke-width="2"></rect>
+  <svg x="10" y="15" width="98" height="52" viewBox="519 154 1042 550" overflow="hidden">
+    <image href="${logoPath}" width="2048" height="1229"></image>
+  </svg>
+  <svg x="113" y="20" width="163" height="41" viewBox="485 700 1085 270" overflow="hidden">
     <image href="${logoPath}" width="2048" height="1229"></image>
   </svg>
 </svg>`;
+const brandStyles = `<style>
+  .header .header__logo{max-width:7.25rem}
+  .offcanvas .offcanvas__header-logo,.drawer__title--logos .drawer__logo-rouje{width:8rem;max-width:100%}
+  @media(min-width:768px){.header .header__logo{max-width:9rem}}
+  .paridhan-social{display:inline-flex;align-items:center;gap:.4rem;font-size:.8125rem}
+  .section-addresses .section-addresses__address-content{max-width:18rem;font-size:.8125rem;text-transform:none;letter-spacing:normal;line-height:1.45}
+  .section-addresses__address-content a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.15em}
+  .paridhan-contact-line{display:block;margin-top:.3rem}
+</style>`;
 
 const categories = [
   [collectionPath, "Shop all"],
@@ -69,35 +83,35 @@ function navigation($: CheerioAPI) {
 
 function contact($: CheerioAPI) {
   $("footer .footer__main, footer .footer__logo, #shopify-section-cv-reinsurance-footer").remove();
+  const c = boutiqueContact;
+  const external = 'target="_blank" rel="noopener noreferrer"';
   $(".footer__socials").removeClass("footer__socials--desktop").css("gap", "1.25rem").html(`
-    <a href="https://www.facebook.com/people/3-Sisters-collection/61574378885520/" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><span class="icon-facebook"></span></a>
-    <a href="https://www.tiktok.com/@3sisterfashioncollection" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer"><span class="icon-tiktok"></span></a>`);
-  $(
-    ".main #shopify-section-template--17458263294272__blocks_gcRFiA, .main #shopify-section-template--17458263294272__17870411146b73ecbc",
-  ).remove();
+    <a class="paridhan-social" href="${c.facebook}" ${external}><span class="icon-facebook" aria-hidden="true"></span>Facebook</a>
+    <a class="paridhan-social" href="${c.instagram}" ${external}><span class="icon-instagram" aria-hidden="true"></span>Instagram</a>`);
+  $("a[href='https://www.instagram.com/rouje']").attr({ href: c.instagram, title: "Paridhan on Instagram" });
+  $("a[href='https://www.facebook.com/roujejeannedamas']").attr({ href: c.facebook, title: "Paridhan on Facebook" });
+  $("a[href='https://www.tiktok.com/@rouje']").remove();
+
+  $(".main #shopify-section-template--17458263294272__blocks_gcRFiA, .main #shopify-section-template--17458263294272__17870411146b73ecbc").remove();
   const stores = $(".main .section-addresses");
-  stores.find(".section-addresses__title").text("Our store");
-  stores
-    .find(".section-addresses__addresses")
-    .html(
-      `
+  stores.find(".section-addresses__title").text("Visit Paridhan Boutique Pokhara");
+  stores.find(".section-addresses__addresses").html(`
     <div class="section-addresses__address">
-      <div class="section-addresses__address-title">New Baneshwor, Kathmandu</div>
-      <div class="section-addresses__address-content">Opposite the BICC water tank</div>
+      <div class="section-addresses__address-title">Address</div>
+      <div class="section-addresses__address-content">${c.area}
+        <span class="paridhan-contact-line">${c.plusCode} · <a href="${c.maps.replace(/&/g, "&amp;")}" ${external}>Get directions</a></span>
+      </div>
     </div>
     <div class="section-addresses__address">
-      <div class="section-addresses__address-title">WhatsApp &amp; Viber</div>
-      <div class="section-addresses__address-content">+977 9851352207</div>
-    </div>`,
-    )
-    .css("max-width", "40rem");
-  stores
-    .find(".section-addresses__cta")
-    .attr({
-      href: "https://wa.me/9779851352207",
-      target: "_blank",
-      rel: "noopener noreferrer",
-    })
+      <div class="section-addresses__address-title">Contact</div>
+      <div class="section-addresses__address-content">
+        <span class="paridhan-contact-line">WhatsApp: <a href="${c.whatsapp}" ${external}>${c.whatsappLabel}</a></span>
+        <span class="paridhan-contact-line">Call: <a href="tel:${c.phone}">${c.phoneLabel}</a></span>
+        <span class="paridhan-contact-line"><a href="mailto:${c.email}">${c.email}</a></span>
+      </div>
+    </div>`).css("max-width", "40rem");
+  stores.find(".section-addresses__cta")
+    .attr({ href: c.whatsapp, target: "_blank", rel: "noopener noreferrer" })
     .text("Message us on WhatsApp");
 }
 
@@ -137,6 +151,7 @@ export function storefront(html: string, piece?: Piece): string {
   if ($("html").length) {
     $("html").attr("lang", "en-NP");
     navigation($);
+    $("head").append(brandStyles);
     contact($);
     const title = $("head title").first();
     const pageTitle = title

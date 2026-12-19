@@ -1,3 +1,5 @@
+import { boutiqueContact } from "./paridhan-contact";
+
 export const brandName = "Paridhan Boutique Pokhara";
 
 export type Piece = {
@@ -51,7 +53,7 @@ export const piecePath = (piece: Piece) => "/products/" + piece.slug;
 export const pieceForPath = (path: string) => pieces.find((piece) => piecePath(piece) === path.replace(/\/$/, ""));
 export const collectionPath = "/#paridhan-collection";
 export const enquiryLink = (piece: Piece) =>
-  "https://wa.me/9779813113099?text=" + encodeURIComponent("Hi Paridhan Boutique Pokhara, I'd like to enquire about the " + piece.name + ".");
+  boutiqueContact.whatsapp + "?text=" + encodeURIComponent("Hi Paridhan Boutique Pokhara, I'd like to enquire about the " + piece.name + ".");
 export const matchingPieces = (query: string) => {
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return pieces.filter((p) => words.every((word) => (p.name + " " + p.description + " " + p.color).toLowerCase().includes(word)));
