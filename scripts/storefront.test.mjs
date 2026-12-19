@@ -11,7 +11,7 @@ const product = "/products/";
 const pieces = [
   ["traditional-newari-dress", "Traditional Newari Dress", "/editorial/newari-1.webp", 9],
   ["scarlet-embroidered-bridal-sari", "Scarlet Embroidered Bridal Sari", "/editorial/look-2.webp", 1],
-  ["purple-lilac-lehenga", "Purple & Lilac Lehenga", "/editorial/purple-1.webp", 8],
+  ["purple-lilac-lehenga", "Purple & Lilac Lehenga", "/editorial/purple-1.webp", 9],
   ["ivory-groomwear-with-embroidered-shawl", "Ivory Groomwear with Embroidered Shawl", "/editorial/look-3.webp", 1],
   ["red-bridal-drape-with-gold-hem", "Red Bridal Drape with Gold Hem", "/editorial/look-4.webp", 1],
 ];

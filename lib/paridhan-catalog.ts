@@ -22,7 +22,7 @@ export const peach: Piece = {
     photo("purple-1", "Front view"), photo("purple-2", "Side view"),
     photo("purple-3", "Back view"), photo("purple-4", "Full-length portrait"),
     photo("purple-5", "Blouse detail"), photo("purple-6", "Seated portrait"),
-    photo("purple-7", "Embroidery detail"), photo("purple-8", "Courtyard portrait"),
+    photo("purple-7", "Embroidery detail"), photo("purple-8", "Courtyard portrait"), photo("purple-9", "Flat lay"),
   ],
   video: { src: "/editorial/purple-video.mp4", poster: "/editorial/purple-video-poster.jpg" },
 };
