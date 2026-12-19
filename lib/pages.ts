@@ -56,9 +56,9 @@ export function getPageHtml(pathname: string, search: string): { html: string; s
   if (nf) return { html: readPage(nf), status: 404 };
   return { html: "<!doctype html><html lang='en-NP'><body><h1>Page not found</h1></body></html>", status: 404 };
 }
-/** Extract a Shopify section (<div id="shopify-section-X">…</div>) with balanced divs. */
+/** Extract a Shopify section (<div id="paridhan-section-X">…</div>) with balanced divs. */
 export function extractSection(html: string, sectionId: string): string | null {
-  const marker = `id="shopify-section-${sectionId}"`;
+  const marker = `id="paridhan-section-${sectionId}"`;
   const at = html.indexOf(marker);
   if (at < 0) return null;
   const start = html.lastIndexOf("<div", at);
@@ -137,7 +137,7 @@ export function predictiveSection(q: string): string {
   const card = loadCards().product1;
   const hits = card ? matchingPieces(q).slice(0, 10) : [];
   if (!hits.length)
-    return '<div id="shopify-section-predictive-search-results" class="shopify-section"><div class="drawer__suggestions-empty js-predictive-search-empty">No matching designs</div></div>';
+    return '<div id="paridhan-section-predictive-search-results" class="paridhan-section"><div class="drawer__suggestions-empty js-predictive-search-empty">No matching designs</div></div>';
   const options = hits.map((p) => storefront(card, p).replace(/<script[\s\S]*?<\/script>/g, "")).join("");
-  return `<div id="shopify-section-predictive-search-results" class="shopify-section"><div class="drawer__suggestions-title">Suggestions</div><div class="drawer__suggestions-grid">${options}</div></div>`;
+  return `<div id="paridhan-section-predictive-search-results" class="paridhan-section"><div class="drawer__suggestions-title">Suggestions</div><div class="drawer__suggestions-grid">${options}</div></div>`;
 }

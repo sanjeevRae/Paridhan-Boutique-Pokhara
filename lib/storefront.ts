@@ -195,5 +195,6 @@ export function storefront(html: string, piece?: Piece): string {
     }
   });
   applyCollection($, piece);
-  return $.html();
+  // Rename archived platform section markers to Paridhan markers.
+  return $.html().replaceAll("shopify-section", "paridhan-section");
 }

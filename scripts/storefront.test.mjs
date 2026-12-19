@@ -119,7 +119,7 @@ try {
     const still = page.locator(".hero--top-page img.hero__still:visible");
     await still.waitFor();
     await still.evaluate((img) => img.decode());
-    assert.equal(await still.getAttribute("src"), mobile ? "/editorial/hero-mobile.jpg" : "/editorial/hero-desktop-crop.svg");
+    assert.equal(await still.getAttribute("src"), mobile ? "/editorial/hero-mobile.jpg" : "/editorial/hero-desktop.jpg");
     assert.equal(await page.locator(".hero--top-page").evaluate((el) => el.offsetHeight), Math.round((width * 1080) / (mobile ? 608 : 1920)));
     assert.deepEqual(clips, []);
     await page.waitForSelector(".main .section--products .swiper-initialized");

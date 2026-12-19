@@ -49,7 +49,7 @@ function cartLinesSection(id: string): string {
         <div class="product__price"><span class="product__price-total-final">${money(it.line_price)}</span></div>
       </div>
     </div>`).join("");
-  return `<div id="shopify-section-cart-lines" class="shopify-section">${lines}</div>`;
+  return `<div id="paridhan-section-cart-lines" class="paridhan-section">${lines}</div>`;
 }
 
 export async function GET(req: NextRequest) {
@@ -106,7 +106,7 @@ export async function GET(req: NextRequest) {
     }
     const section = extractSection(page.html, sectionId);
     if (section) return new Response(section, { headers: HTML });
-    return new Response(`<div id="shopify-section-${sectionId}" class="shopify-section"></div>`, { headers: HTML });
+    return new Response(`<div id="paridhan-section-${sectionId}" class="paridhan-section"></div>`, { headers: HTML });
   }
   if (params.get("view") === "modal-options" && pathname.startsWith("/products/")) {
     const p = loadProducts()[pathname.split("/")[2]];
