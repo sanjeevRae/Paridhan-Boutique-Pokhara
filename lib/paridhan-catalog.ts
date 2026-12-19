@@ -73,6 +73,7 @@ export const veil: Piece = {
     photo("blue-7", "Drape in motion"), photo("blue-8", "Seated on bench"),
     photo("blue-9", "Flat lay"),
   ],
+  video: { src: "/editorial/blue-video.mp4", poster: "/editorial/blue-video-poster.jpg" },
 };
 
 export const pieces = [redGold, scarlet, peach, ivory, veil] as const;

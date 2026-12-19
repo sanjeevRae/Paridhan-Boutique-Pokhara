@@ -76,7 +76,7 @@ try {
     assert.equal($('meta[property="og:image"]').attr("content"), image);
     assert.equal($(".product__gallery img").first().attr("src"), image);
     assert.equal($(".product__gallery img").length, 2 * count);
-    assert.equal($(".product__gallery video").length, ["traditional-newari-dress", "purple-lilac-lehenga", "saree-set"].includes(slug) ? 2 : 0);
+    assert.equal($(".product__gallery video").length, ["traditional-newari-dress", "purple-lilac-lehenga", "saree-set", "royal-blue-saree"].includes(slug) ? 2 : 0);
     assert.equal($(".product__form form,form[action='/cart/add']").length, 0);
     assert.match($(".product__form .paridhan-enquiry").attr("href"), /^https:\/\/wa\.me\/9779813113099\?text=/);
     assert.ok(decodeURIComponent($(".product__form .paridhan-enquiry").attr("href")).includes(name));
