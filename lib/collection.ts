@@ -67,10 +67,15 @@ function editorial($: CheerioAPI) {
   }
   $(".hero--top-page video").each((_, el) => {
     const video = $(el);
-    const base = video.parent().hasClass("hero__video--mobile") ? "/editorial/hero-mobile" : "/editorial/hero";
-    video.attr("poster", base + ".jpg");
+    const mobile = video.parent().hasClass("hero__video--mobile");
+    const base = mobile ? "/editorial/hero-mobile" : "/editorial/hero";
+    const poster = mobile ? base + ".jpg" : "/editorial/hero-desktop-crop.svg";
+    video.attr("poster", poster);
     video.find("source").attr("src", base + ".mp4");
-    video.find("img").attr({ src: base + ".jpg", alt: "Model on a station platform" });
+    video.find("img").attr({
+      src: poster,
+      alt: mobile ? "Paridhan red bridal ensemble beneath an arch" : "Three models in red Paridhan bridal ensembles",
+    });
   });
   const images = [
     ["#block-magazine_RncchR", "gift", "Leopard shoulder bag and burgundy slingbacks"],

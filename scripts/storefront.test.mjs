@@ -72,7 +72,7 @@ try {
       if (path === "/search" && drawer === ".drawer--search") continue;
       const logos = $(drawer).find(".drawer__title--logos > div > svg");
       assert.equal(logos.length, 1, path + " " + drawer);
-      assert.equal(logos.attr("aria-label"), "3 Sisters Fashion");
+      assert.equal(logos.attr("aria-label"), "Paridhan Boutique Pokhara");
     }
     assert.equal($("footer .footer__logo,footer .footer__main").length, 0);
     assert.deepEqual(
