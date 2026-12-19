@@ -35,12 +35,13 @@ function readPage(file: string, piece?: Piece): string {
   }
   return htmlCache.get(key)!;
 }
+const notFoundHtml = "<!doctype html><html lang='en-NP'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>404 NOT FOUND</title></head><body style='margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif'><h1 style='font-weight:400;letter-spacing:.08em'>404 NOT FOUND</h1></body></html>";
 export function getPageHtml(pathname: string, search: string): { html: string; status: number } {
   const idx = loadIndex();
   const piece = pieceForPath(pathname);
   if (piece && idx[legacyProductPath]) return { html: readPage(idx[legacyProductPath], piece), status: 200 };
   if (pathname.startsWith("/products/")) {
-    return { html: idx.__404__ ? readPage(idx.__404__) : "<h1>Product not found</h1>", status: 404 };
+    return { html: notFoundHtml, status: 404 };
   }
   const params = new URLSearchParams(pathname === "/search" ? "" : search);
   const candidates: string[] = [];
@@ -52,9 +53,7 @@ export function getPageHtml(pathname: string, search: string): { html: string; s
     const file = idx[key];
     if (file) return { html: readPage(file), status: loadMeta().statusOverrides?.[key] ?? 200 };
   }
-  const nf = idx["__404__"];
-  if (nf) return { html: readPage(nf), status: 404 };
-  return { html: "<!doctype html><html lang='en-NP'><body><h1>Page not found</h1></body></html>", status: 404 };
+  return { html: notFoundHtml, status: 404 };
 }
 /** Extract a Shopify section (<div id="paridhan-section-X">…</div>) with balanced divs. */
 export function extractSection(html: string, sectionId: string): string | null {
