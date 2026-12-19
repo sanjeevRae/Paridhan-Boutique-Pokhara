@@ -1,4 +1,5 @@
-import { productPath } from "@/lib/collection";
+import { legacyProductPath } from "@/lib/collection";
+import { collectionPath, peach, piecePath } from "@/lib/paridhan-catalog";
 import { money } from "@/lib/locale";
 import { NextRequest } from "next/server";
 import crypto from "node:crypto";
@@ -83,9 +84,12 @@ export async function GET(req: NextRequest) {
   if (pathname.endsWith(".atom") || pathname.endsWith(".xml") && pathname !== "/sitemap.xml") {
     return new Response("", { status: 404, headers: HTML });
   }
-  // Legacy bookmarks and every collection lead to the single demo product.
-  if (/^\/(products|collections)(\/|$)/.test(pathname) && pathname !== productPath) {
-    return new Response(null, { status: 307, headers: { location: productPath } });
+  // Keep the old demo URL working without sending every product to it.
+  if ([legacyProductPath, legacyProductPath + "/", "/products/product-1", "/products/product-1/"].includes(pathname)) {
+    return new Response(null, { status: 307, headers: { location: piecePath(peach) } });
+  }
+  if (/^\/collections(\/|$)/.test(pathname) || pathname === "/products") {
+    return new Response(null, { status: 307, headers: { location: collectionPath } });
   }
   const redirect = loadMeta().redirects?.[pathname];
   if (redirect && !params.has("section_id") && !params.has("view")) {

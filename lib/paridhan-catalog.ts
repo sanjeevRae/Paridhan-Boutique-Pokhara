@@ -1,0 +1,58 @@
+export const brandName = "Paridhan Boutique Pokhara";
+
+export type Piece = {
+  slug: string;
+  name: string;
+  color: string;
+  description: string;
+  photos: readonly { src: string; view: string }[];
+};
+
+const photo = (filename: string, view: string) => ({ src: "/editorial/" + filename + ".webp", view });
+
+export const peach: Piece = {
+  slug: "peach-embroidered-bridal-ensemble",
+  name: "Peach Embroidered Bridal Ensemble",
+  color: "Peach",
+  description: "A peach bridal ensemble with delicate embroidery and a sheer drape, photographed during a wedding ceremony.",
+  photos: [photo("dress-1", "Couple portrait"), photo("dress-2", "Ceremony"), photo("dress-3", "Embroidery detail"), photo("dress-4", "Side view")],
+};
+export const redGold: Piece = {
+  slug: "red-and-gold-bridal-ensemble",
+  name: "Red and Gold Bridal Ensemble",
+  color: "Deep red and gold",
+  description: "A deep red bridal ensemble with a wide gold embroidered border, a coordinating blouse and a matching potli bag.",
+  photos: [photo("look-1", "Full-length portrait")],
+};
+export const scarlet: Piece = {
+  slug: "scarlet-embroidered-bridal-sari",
+  name: "Scarlet Embroidered Bridal Sari",
+  color: "Scarlet",
+  description: "A scarlet bridal sari with floral embroidery along the drape and an embroidered blouse with sheer sleeves.",
+  photos: [photo("look-2", "Full-length portrait")],
+};
+export const ivory: Piece = {
+  slug: "ivory-groomwear-with-embroidered-shawl",
+  name: "Ivory Groomwear with Embroidered Shawl",
+  color: "Ivory and red",
+  description: "An ivory groomwear ensemble styled with layered pearls and red-and-gold embroidered accents. The boutique's photo shows the outfit and embroidery details together.",
+  photos: [photo("look-3", "Groomwear and embroidery detail")],
+};
+export const veil: Piece = {
+  slug: "red-bridal-drape-with-gold-hem",
+  name: "Red Bridal Drape with Gold Hem",
+  color: "Red and gold",
+  description: "A red bridal look with a sheer veil and gold embroidery along the hem of the drape.",
+  photos: [photo("look-4", "Seated portrait")],
+};
+
+export const pieces = [redGold, scarlet, peach, ivory, veil] as const;
+export const piecePath = (piece: Piece) => "/products/" + piece.slug;
+export const pieceForPath = (path: string) => pieces.find((piece) => piecePath(piece) === path.replace(/\/$/, ""));
+export const collectionPath = "/#paridhan-collection";
+export const enquiryLink = (piece: Piece) =>
+  "https://wa.me/9779813113099?text=" + encodeURIComponent("Hi Paridhan Boutique Pokhara, I'd like to enquire about the " + piece.name + ".");
+export const matchingPieces = (query: string) => {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return pieces.filter((p) => words.every((word) => (p.name + " " + p.description + " " + p.color).toLowerCase().includes(word)));
+};

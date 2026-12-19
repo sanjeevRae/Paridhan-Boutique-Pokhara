@@ -1,5 +1,7 @@
 import { english, localizeProduct } from "./locale";
 import { storefront } from "./storefront";
+import { legacyProductPath } from "./collection";
+import { brandName, matchingPieces, pieceForPath, piecePath, type Piece } from "./paridhan-catalog";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -25,15 +27,21 @@ export function loadProducts() {
   } catch { products = {}; } }
   return products!;
 }
-function readPage(file: string): string {
-  if (!htmlCache.has(file)) {
+function readPage(file: string, piece?: Piece): string {
+  const key = piece ? file + ":" + piece.slug : file;
+  if (!htmlCache.has(key)) {
     if (htmlCache.size > 60) htmlCache.clear();
-    htmlCache.set(file, storefront(zlib.gunzipSync(fs.readFileSync(path.join(CONTENT, "pages", file))).toString()));
+    htmlCache.set(key, storefront(zlib.gunzipSync(fs.readFileSync(path.join(CONTENT, "pages", file))).toString(), piece));
   }
-  return htmlCache.get(file)!;
+  return htmlCache.get(key)!;
 }
 export function getPageHtml(pathname: string, search: string): { html: string; status: number } {
   const idx = loadIndex();
+  const piece = pieceForPath(pathname);
+  if (piece && idx[legacyProductPath]) return { html: readPage(idx[legacyProductPath], piece), status: 200 };
+  if (pathname.startsWith("/products/")) {
+    return { html: idx.__404__ ? readPage(idx.__404__) : "<h1>Product not found</h1>", status: 404 };
+  }
   const params = new URLSearchParams(pathname === "/search" ? "" : search);
   const candidates: string[] = [];
   if (params.has("page")) candidates.push(`${pathname}?page=${params.get("page")}`);
@@ -107,25 +115,14 @@ export function cartJson(id: string) {
   };
 }
 export function predictiveSearch(q: string, limit = 8) {
-  const needle = q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const hits = Object.values(loadProducts()).filter((p: any) =>
-    (p.title + " " + p.handle + " " + (p.type || "")).toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(needle)).slice(0, limit);
-  return {
-    resources: {
-      results: {
-        products: hits.map((p: any) => ({
-          id: p.id, title: p.title, handle: p.handle, url: p.url,
-          price: (p.price / 100).toFixed(2), price_min: (p.price / 100).toFixed(2),
-          price_max: (p.price / 100).toFixed(2), compare_at_price_min: p.compare_at_price ? (p.compare_at_price / 100).toFixed(2) : null,
-          available: p.available, featured_image: { url: p.featured_image, alt: p.title },
-          image: p.featured_image, vendor: "3 Sisters Fashion", type: p.type || "", tags: p.tags || [],
-          variants: p.variants.map((v: any) => ({ id: v.id, title: v.title, price: (v.price / 100).toFixed(2), available: v.available })),
-        })),
-        collections: [], pages: [], articles: [],
-      },
-    },
-  };
+  return { resources: { results: {
+    products: matchingPieces(q).slice(0, limit).map((p) => ({
+      title: p.name, handle: p.slug, url: piecePath(p),
+      featured_image: { url: p.photos[0].src, alt: p.name },
+      image: p.photos[0].src, vendor: brandName, type: "Occasionwear", tags: [], variants: [],
+    })),
+    collections: [], pages: [], articles: [],
+  } } };
 }
 
 let cards: Record<string, string> | null = null;
@@ -137,14 +134,10 @@ export function loadCards() {
   return cards!;
 }
 export function predictiveSection(q: string): string {
-  const needle = q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const allCards = loadCards();
-  const hits = Object.values(loadProducts()).filter((p: any) =>
-    (p.title + " " + p.handle + " " + (p.type || "")).toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(needle))
-    .filter((p: any) => allCards[p.handle]).slice(0, 10);
+  const card = loadCards().product1;
+  const hits = card ? matchingPieces(q).slice(0, 10) : [];
   if (!hits.length)
-    return `<div id="shopify-section-predictive-search-results" class="shopify-section"><div class="drawer__suggestions-empty js-predictive-search-empty">No results for “${q.replace(/</g, "")}”</div></div>`;
-  return `<div id="shopify-section-predictive-search-results" class="shopify-section"><div class="drawer__suggestions-title">Suggestions</div><div class="drawer__suggestions-grid">${hits.map((p: any) => storefront(allCards[p.handle]).replace(/<script[\s\S]*?<\/script>/g, "")
-      .replace(/src="data:image[^"]*"/g, "").replace(/data-src=/g, "src=").replace(/data-srcset=/g, "srcset=")).join("")}</div></div>`;
+    return '<div id="shopify-section-predictive-search-results" class="shopify-section"><div class="drawer__suggestions-empty js-predictive-search-empty">No matching designs</div></div>';
+  const options = hits.map((p) => storefront(card, p).replace(/<script[\s\S]*?<\/script>/g, "")).join("");
+  return `<div id="shopify-section-predictive-search-results" class="shopify-section"><div class="drawer__suggestions-title">Suggestions</div><div class="drawer__suggestions-grid">${options}</div></div>`;
 }
