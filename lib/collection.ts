@@ -130,7 +130,10 @@ function productDetail($: CheerioAPI, piece: Piece) {
   $(".product__sticky-bar-title").text(piece.name);
   $(".product__sticky-bar-inner").children().not(".product__sticky-bar-title").remove();
   $(".product__sticky-bar-inner").append(cta);
-  $(".product--template .product__breadcrumbs").html(`<li><a href="${collectionPath}">Bridal &amp; Groomwear</a></li>`);
+  $(".product--template .product__breadcrumbs").removeAttr("itemscope itemtype").attr("aria-label", "Breadcrumb").html(`
+    <li><a href="/" class="paridhan-home-link">Home</a></li>
+    <li><a href="${collectionPath}">Bridal &amp; Groomwear</a></li>`);
+  $("head").append('<style>.product--template .product__breadcrumbs .paridhan-home-link{color:#171717;font-size:.75rem;font-weight:600;text-decoration:underline;text-underline-offset:.18em;padding-block:.35rem}</style>');
   $(".product--template .nosto_product,.product--template .nosto_sku,script.js-product-json").remove();
   $(".main .section--faq").remove();
   $("head title").first().text(piece.name + " | " + brandName);

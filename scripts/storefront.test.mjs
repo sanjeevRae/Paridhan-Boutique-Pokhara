@@ -61,6 +61,7 @@ try {
     assert.equal($("h1.product__title").contents().first().text(), name);
     assert.equal($(".product__sticky-bar-title").text(), name);
     assert.equal($("head title").text(), name + " | Paridhan Boutique Pokhara");
+    assert.equal($(".product__breadcrumbs a.paridhan-home-link").first().attr("href"), "/");
     assert.equal($("link[rel=canonical]").attr("href"), path);
     assert.equal($('meta[property="og:image"]').attr("content"), image);
     assert.equal($(".product__gallery img").first().attr("src"), image);
@@ -125,7 +126,8 @@ try {
     assert.equal(await suggestion.getAttribute("href"), peachPath);
     await suggestion.click();
     await page.waitForURL(peachPath);
-    await page.goto("/");
+    await page.locator(".paridhan-home-link:visible").first().click();
+    await page.waitForURL(baseURL + "/");
     const scarletPath = product + pieces[1][0];
     if (mobile) {
       await click(".header__burger");
