@@ -132,7 +132,7 @@ function productDetail($: CheerioAPI, piece: Piece) {
   const cta = `<a href="${enquiry}" class="btn btn--primary js-product-button paridhan-enquiry" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>`;
   $(".product__card--header h1.product__title").text(piece.name)
     .append($("<span>").addClass("product__title-color").text(piece.color));
-  $(".product__intro").text(piece === ivory ? "Designer groomwear" : "Designer bridalwear");
+  $(".product__intro").text("Designer bridalwear");
   $(".product__card-price,.product__caracteristiques,.product__payments,.product__ajustement," +
     "#pickup-availability-button,.product--pickup-availability,.reinsurance-v2").remove();
   $("script").filter((_, el) => $(el).text().includes("pickup-availability-button")).remove();

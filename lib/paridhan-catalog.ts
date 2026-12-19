@@ -48,11 +48,18 @@ export const scarlet: Piece = {
   photos: [photo("look-2", "Full-length portrait")],
 };
 export const ivory: Piece = {
-  slug: "ivory-groomwear-with-embroidered-shawl",
-  name: "Ivory Groomwear with Embroidered Shawl",
-  color: "Ivory and red",
-  description: "An ivory groomwear ensemble styled with layered pearls and red-and-gold embroidered accents. The boutique's photo shows the outfit and embroidery details together.",
-  photos: [photo("look-3", "Groomwear and embroidery detail")],
+  slug: "saree-set",
+  name: "Saree Set",
+  color: "Bridal red and gold",
+  description: "A bridal red saree set with rich gold floral embroidery, sequin detailing and an ornate embroidered border. The full-sleeve blouse has a deep open back with tie-up dori and tassels, paired with a sheer embroidered drape. A timeless choice for weddings and festive celebrations. Enquire on WhatsApp for price, colour options and custom stitching.",
+  photos: [
+    photo("saree-1", "Front view"), photo("saree-2", "Blouse and necklace detail"),
+    photo("saree-3", "Back view"), photo("saree-4", "Embroidery detail"),
+    photo("saree-5", "Open back detail"), photo("saree-6", "Full-length portrait"),
+    photo("saree-7", "Drape in motion"), photo("saree-8", "Side portrait"),
+    photo("saree-9", "Flat lay"),
+  ],
+  video: { src: "/editorial/saree-video.mp4", poster: "/editorial/saree-video-poster.jpg" },
 };
 export const veil: Piece = {
   slug: "red-bridal-drape-with-gold-hem",

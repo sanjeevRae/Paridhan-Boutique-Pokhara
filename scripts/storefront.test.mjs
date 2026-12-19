@@ -12,7 +12,7 @@ const pieces = [
   ["traditional-newari-dress", "Traditional Newari Dress", "/editorial/newari-1.webp", 9],
   ["scarlet-embroidered-bridal-sari", "Scarlet Embroidered Bridal Sari", "/editorial/look-2.webp", 1],
   ["purple-lilac-lehenga", "Purple & Lilac Lehenga", "/editorial/purple-1.webp", 9],
-  ["ivory-groomwear-with-embroidered-shawl", "Ivory Groomwear with Embroidered Shawl", "/editorial/look-3.webp", 1],
+  ["saree-set", "Saree Set", "/editorial/saree-1.webp", 9],
   ["red-bridal-drape-with-gold-hem", "Red Bridal Drape with Gold Hem", "/editorial/look-4.webp", 1],
 ];
 const byPath = new Map(pieces.map(([slug, name]) => [product + slug, name]));
@@ -76,7 +76,7 @@ try {
     assert.equal($('meta[property="og:image"]').attr("content"), image);
     assert.equal($(".product__gallery img").first().attr("src"), image);
     assert.equal($(".product__gallery img").length, 2 * count);
-    assert.equal($(".product__gallery video").length, ["traditional-newari-dress", "purple-lilac-lehenga"].includes(slug) ? 2 : 0);
+    assert.equal($(".product__gallery video").length, ["traditional-newari-dress", "purple-lilac-lehenga", "saree-set"].includes(slug) ? 2 : 0);
     assert.equal($(".product__form form,form[action='/cart/add']").length, 0);
     assert.match($(".product__form .paridhan-enquiry").attr("href"), /^https:\/\/wa\.me\/9779813113099\?text=/);
     assert.ok(decodeURIComponent($(".product__form .paridhan-enquiry").attr("href")).includes(name));
@@ -105,7 +105,7 @@ try {
   assert.match(privacy, /paridhan-policy__body/);
   assert.doesNotMatch(privacy, /shopify-policy/);
 
-  const results = await (await fetch(baseURL + "/search/suggest.json?q=ivory")).json();
+  const results = await (await fetch(baseURL + "/search/suggest.json?q=saree")).json();
   assert.equal(results.resources.results.products[0].url, product + pieces[3][0]);
 
   browser = await chromium.launch({
