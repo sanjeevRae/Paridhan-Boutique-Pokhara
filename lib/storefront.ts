@@ -1,8 +1,9 @@
-import { applyCollection, productPath } from "./collection";
+import { applyCollection } from "./collection";
+import { brandName, collectionPath, pieces, piecePath, type Piece } from "./paridhan-catalog";
 import { load, type CheerioAPI } from "cheerio/slim";
-import { english, localizeProduct, npr } from "./locale";
+import { english, npr } from "./locale";
 
-const brand = "3 Sisters Fashion";
+const brand = brandName;
 const logoName = "Paridhan Boutique Pokhara";
 const logoPath = "/paridhan/logo.png";
 const logo = `<svg viewBox="0 0 320 130" role="img" aria-label="${logoName}">
@@ -13,17 +14,10 @@ const logo = `<svg viewBox="0 0 320 130" role="img" aria-label="${logoName}">
 </svg>`;
 
 const categories = [
-  ["all", "Shop all"],
-  ["dresses", "Dresses"],
-  ["tops", "Tops"],
-  ["knits", "Knitwear"],
-  ["coats-jackets", "Coats &amp; jackets"],
-  ["skirts", "Skirts"],
-  ["pants", "Trousers"],
-  ["denim", "Denim"],
-  ["shoes", "Shoes"],
+  [collectionPath, "Shop all"],
+  ...pieces.map((piece) => [piecePath(piece), piece.name]),
 ];
-const links = categories.map(([slug, label]) => `<a href="/collections/${slug}">${label}</a>`);
+const links = categories.map(([href, label]) => `<a href="${href}">${label}</a>`);
 const items = links.map((link) => "<li>" + link + "</li>").join("");
 
 function navigation($: CheerioAPI) {
@@ -32,26 +26,17 @@ function navigation($: CheerioAPI) {
   desktop.find('li[data-trigger="fashion"] > a').attr({ href: "/collections/all", title: "Shop" }).text("Shop");
   const columns = desktop.find(".megaroll__masonry-cols");
   const groups = [
-    ["Shop", [0, 1]],
-    ["Tops & layers", [2, 3, 4]],
-    ["Bottoms", [5, 6, 7]],
-    ["Footwear", [8]],
+    ["Shop", [0]],
+    ["Bridal wear", [1, 2, 3]],
+    ["Groomwear", [4]],
+    ["Veils & drapes", [5]],
   ] as const;
   columns.find(".megaroll__col--links").each((i, el) => {
-    if (i >= groups.length) {
-      $(el).remove();
-      return;
-    }
+    if (i >= groups.length) { $(el).remove(); return; }
     const [label, indices] = groups[i];
     $(el).html(
-      '<a href="/collections/' +
-        categories[indices[0]][0] +
-        '" class="megaroll__col-title">' +
-        label +
-        "</a>" +
-        '<ul class="megaroll__col-links">' +
-        indices.map((index) => "<li>" + links[index] + "</li>").join("") +
-        "</ul>",
+      '<a href="' + categories[indices[0]][0] + '" class="megaroll__col-title">' + label + '</a>' +
+      '<ul class="megaroll__col-links">' + indices.map((index) => "<li>" + links[index] + "</li>").join("") + "</ul>",
     );
   });
   desktop.find(".megaroll__col--push").attr("href", "/collections/all");
@@ -143,7 +128,7 @@ function themeSettings(script: string) {
 
 // Localize the archived theme at the display boundary. Leave its sections,
 // stylesheets, original media URLs and all slider and gallery hooks intact.
-export function storefront(html: string): string {
+export function storefront(html: string, piece?: Piece): string {
   const $ = load(
     html,
     { xml: { xmlMode: false, lowerCaseAttributeNames: false, lowerCaseTags: false, encodeEntities: "utf8" } },
@@ -178,14 +163,7 @@ export function storefront(html: string): string {
   $("script").each((_, el) => {
     const script = $(el).text();
     if (script.includes("window.theme =")) $(el).text(themeSettings(script));
-    if ($(el).hasClass("js-product-json")) {
-      const p = JSON.parse(script);
-      p.handle = "product1";
-      p.url = productPath;
-      p.images = Array.from({ length: 6 }, (_, i) => "/editorial/dress-" + (i + 1) + ".webp");
-      p.featured_image = p.images[0];
-      $(el).text(JSON.stringify(localizeProduct(p)).replaceAll("<", "\\u003c"));
-    }
+
   });
   $("[data-price]").each((_, el) => {
     const cents = $(el).attr("data-price")!;
@@ -201,6 +179,6 @@ export function storefront(html: string): string {
       if (child.type === "text" && /[a-zA-ZÀ-ÿ€]/.test(child.data)) child.data = english(child.data);
     }
   });
-  applyCollection($);
+  applyCollection($, piece);
   return $.html();
 }
