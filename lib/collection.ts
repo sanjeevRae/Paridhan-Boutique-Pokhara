@@ -85,6 +85,7 @@ function editorial($: CheerioAPI) {
     ["a[href='/collections/coats-jackets']", "newari-1", redGold],
   ] as const;
   $(".hero__title").filter((_, el) => $(el).text().trim().toLowerCase() === "the edit").text("The Wedding Dress");
+  $("head").append("<style>@media(max-width:767px){.hero__title{font-size:clamp(1.6rem,9vw,2.4rem)!important;line-height:1.15!important}}</style>");
   $("#block-magazine_8YJwPY").find("*").addBack().contents().filter((_, el) =>
     el.type === "text" && /dresses/i.test((el as { data?: string }).data ?? ""),
   ).each((_, el) => { (el as { data: string }).data = (el as { data: string }).data.replace(/dresses/i, "Saree Set"); });

@@ -35,7 +35,7 @@ function readPage(file: string, piece?: Piece): string {
   }
   return htmlCache.get(key)!;
 }
-const notFoundHtml = "<!doctype html><html lang='en-NP'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>404 NOT FOUND</title></head><body style='margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif'><h1 style='font-weight:400;letter-spacing:.08em'>404 NOT FOUND</h1></body></html>";
+const notFoundHtml = "<!doctype html><html lang='en-NP'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>404 NOT FOUND</title></head><body style='margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;text-align:center'><div><h1 style='font-weight:400;letter-spacing:.08em;margin:0 0 1.5rem'>404 NOT FOUND</h1><button onclick='history.length>1?history.back():location.href=\"/\"' style='font:inherit;padding:.7rem 1.6rem;margin-right:.6rem;background:#111;color:#fff;border:0;cursor:pointer;letter-spacing:.08em'>GO BACK</button><a href='/' style='display:inline-block;padding:.7rem 1.6rem;border:1px solid #111;color:#111;text-decoration:none;letter-spacing:.08em'>CLOSE</a></div></body></html>";
 export function getPageHtml(pathname: string, search: string): { html: string; status: number } {
   const idx = loadIndex();
   const piece = pieceForPath(pathname);
