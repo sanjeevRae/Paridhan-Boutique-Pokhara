@@ -2,6 +2,7 @@ import type { CheerioAPI } from "cheerio/slim";
 import {
   brandName, collectionPath, enquiryLink, ivory, peach, piecePath, redGold, scarlet, veil, type Piece,
 } from "./paridhan-catalog";
+import { boutiqueContact } from "./paridhan-contact";
 
 export const legacyProductPath = "/products/product1";
 
@@ -74,6 +75,29 @@ function editorial($: CheerioAPI) {
       const alt = mobile ? "Paridhan red bridal ensemble beneath an arch" : "Three models in red Paridhan bridal ensembles";
       frame.html(`<img class="hero__still" src="${src}" alt="${alt}" width="${mobile ? 608 : 1920}" height="1080" fetchpriority="high">`);
     });
+    $("head").append(`<style>
+      .paridhan-hero-wrap{position:relative}
+      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:4.5rem;z-index:5;color:#fff;max-width:30rem;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+      .paridhan-hero-copy::before{content:"";position:absolute;inset:-3rem -4rem -2rem -3.5rem;background:radial-gradient(ellipse at bottom left,rgba(0,0,0,.45),transparent 70%);z-index:-1;pointer-events:none}
+      .paridhan-hero-eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;margin:0 0 .7rem}
+      .paridhan-hero-heading{font-family:Panama,Georgia,serif;font-size:3.4rem;line-height:1.05;font-weight:400;margin:0 0 .8rem;text-transform:uppercase}
+      .paridhan-hero-sub{font-size:1rem;line-height:1.55;margin:0 0 1.4rem;max-width:24rem}
+      .paridhan-hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+      .paridhan-hero-btn{display:inline-block;padding:.85rem 1.7rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;background:#fff;color:#111}
+      .paridhan-hero-btn--ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85)}
+      @media(max-width:767px){.paridhan-hero-copy{left:1.25rem;right:1.25rem;bottom:3.2rem;max-width:none}
+        .paridhan-hero-heading{font-size:2rem}.paridhan-hero-sub{font-size:.9rem;max-width:17rem}
+        .paridhan-hero-btn{padding:.7rem 1.1rem}}
+    </style>`);
+    $(".hero--top-page").first().parent().addClass("paridhan-hero-wrap").append(`<div class="paridhan-hero-copy">
+      <p class="paridhan-hero-eyebrow">Paridhan Boutique Pokhara</p>
+      <h1 class="paridhan-hero-heading">Bridal &amp; Designer Wear</h1>
+      <p class="paridhan-hero-sub">Saree, Lenga and Traditional Dress, made for your special day.</p>
+      <div class="paridhan-hero-actions">
+        <a class="paridhan-hero-btn" href="${collectionPath}">Shop Collection</a>
+        <a class="paridhan-hero-btn paridhan-hero-btn--ghost" href="${boutiqueContact.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+      </div>
+    </div>`);
   }
   const images = [
     ["#block-magazine_RncchR", "saree-6", ivory],
