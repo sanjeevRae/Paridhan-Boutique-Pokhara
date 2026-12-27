@@ -76,7 +76,7 @@ function editorial($: CheerioAPI) {
       frame.html(`<img class="hero__still" src="${src}" alt="${alt}" width="${mobile ? 608 : 1920}" height="1080" fetchpriority="high">`);
     });
     $("head").append(`<style>
-      .paridhan-hero-wrap .btn{display:none!important}
+      .paridhan-hero-wrap .hero__content{display:none!important}
       .paridhan-hero-wrap{position:relative;height:calc(100svh - 2.5rem);min-height:36rem;overflow:hidden;margin-top:-4.625rem}
       .paridhan-hero-wrap .hero--top-page{position:absolute!important;inset:0!important;height:100%!important;transform:none!important;margin:0!important}.paridhan-hero-wrap .hero__video{position:absolute!important;inset:0!important;height:100%!important;transform:none!important;margin:0!important}
       .paridhan-hero-wrap .hero__still{position:absolute!important;inset:0!important;width:100%;height:100%!important;aspect-ratio:auto!important;object-position:center 28%}
