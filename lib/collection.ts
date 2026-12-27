@@ -71,7 +71,7 @@ function editorial($: CheerioAPI) {
     $(".hero--top-page .hero__video").each((_, el) => {
       const frame = $(el);
       const mobile = frame.hasClass("hero__video--mobile");
-      const src = mobile ? "/editorial/hero-mobile.jpg" : "/editorial/hero-desktop-crop.svg";
+      const src = mobile ? "/editorial/hero-mobile.jpg" : "/editorial/hero-desktop.jpg";
       const alt = mobile ? "Paridhan red bridal ensemble beneath an arch" : "Three models in red Paridhan bridal ensembles";
       frame.html(`<img class="hero__still" src="${src}" alt="${alt}" width="${mobile ? 608 : 1920}" height="1080" fetchpriority="high">`);
     });
