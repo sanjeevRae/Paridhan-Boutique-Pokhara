@@ -78,8 +78,8 @@ function editorial($: CheerioAPI) {
     $("head").append(`<style>
       .paridhan-hero-wrap .btn{display:none!important}
       .paridhan-hero-wrap{position:relative;height:calc(100svh - 2.5rem);min-height:36rem;overflow:hidden;margin-top:-4.625rem}
-      .paridhan-hero-wrap .hero--top-page,.paridhan-hero-wrap .hero__video{height:100%}
-      .paridhan-hero-wrap .hero__still{position:absolute;inset:0;width:100%;height:100%!important;aspect-ratio:auto!important;object-position:center 28%}
+      .paridhan-hero-wrap .hero--top-page{position:absolute!important;inset:0!important;height:100%!important;transform:none!important;margin:0!important}.paridhan-hero-wrap .hero__video{position:absolute!important;inset:0!important;height:100%!important;transform:none!important;margin:0!important}
+      .paridhan-hero-wrap .hero__still{position:absolute!important;inset:0!important;width:100%;height:100%!important;aspect-ratio:auto!important;object-position:center 28%}
       .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:4.4rem;z-index:5;color:#fff;max-width:32rem;animation:paridhanHeroIn 1s ease both}
       @keyframes paridhanHeroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
       .paridhan-hero-copy::before{content:"";position:absolute;inset:-4rem -6rem -2.5rem -3.5rem;background:radial-gradient(ellipse 90% 90% at 18% 78%,rgba(20,5,8,.66),rgba(20,5,8,.30) 52%,transparent 78%);z-index:-1;pointer-events:none}
