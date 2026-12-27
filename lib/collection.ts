@@ -104,9 +104,13 @@ function editorial($: CheerioAPI) {
       .paridhan-hero-thumbs a{color:#fff;text-decoration:none;text-align:center;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
       .paridhan-hero-thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.55rem;display:block;margin-bottom:.45rem}
       .paridhan-hero-view{display:block;text-align:center;margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.22);color:#f3d9a4;text-decoration:none;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase}
+      @media(max-width:1100px){.paridhan-hero-copy{left:2rem;max-width:min(30rem,88vw)}
+        .paridhan-hero-heading{font-size:clamp(2.2rem,7vw,3.6rem)}
+        .paridhan-hero-tags span{font-size:.58rem;padding:.4rem .7rem;letter-spacing:.14em}
+        .paridhan-hero-card{display:none}}
       @media(max-width:767px){.paridhan-hero-copy{left:1.25rem;right:1.25rem;bottom:4.8rem;max-width:none}
         .paridhan-hero-heading{font-size:2.35rem}.paridhan-hero-sub{font-size:.92rem;max-width:18rem}
-        .paridhan-hero-btn{padding:.78rem 1.25rem}.paridhan-hero-card{display:none}.paridhan-hero-progress{display:none}}
+        .paridhan-hero-btn{padding:.78rem 1.25rem}.paridhan-hero-progress{display:none}.paridhan-hero-tags{gap:.45rem}.paridhan-hero-tags span{font-size:.56rem}}
     </style>`);
     $("p").filter((_, el) => /subscribe to our newsletter|delivery across nepal|extended returns/i.test($(el).text()))
       .text("Bridal & Designer Wear in Pokhara");
