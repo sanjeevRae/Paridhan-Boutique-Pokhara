@@ -77,7 +77,7 @@ function editorial($: CheerioAPI) {
     });
     $("head").append(`<style>
       .paridhan-hero-wrap{position:relative}
-      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:8rem;z-index:5;color:#fff;max-width:32rem;animation:paridhanHeroIn 1s ease both}
+      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:9.5rem;z-index:5;color:#fff;max-width:32rem;animation:paridhanHeroIn 1s ease both}
       @keyframes paridhanHeroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
       .paridhan-hero-copy::before{content:"";position:absolute;inset:-4rem -6rem -2.5rem -3.5rem;background:radial-gradient(ellipse 90% 90% at 18% 78%,rgba(20,5,8,.66),rgba(20,5,8,.30) 52%,transparent 78%);z-index:-1;pointer-events:none}
       .paridhan-hero-eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;margin:0 0 1rem;color:#f3d9a4}
@@ -92,7 +92,7 @@ function editorial($: CheerioAPI) {
       .paridhan-hero-tags{display:flex;gap:1.4rem;margin-top:1.5rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
       .paridhan-hero-tags span{display:flex;align-items:center;gap:.5rem}
       .paridhan-hero-tags span::before{content:"";width:.38rem;height:.38rem;border-radius:50%;background:#d9a441}
-      @media(max-width:767px){.paridhan-hero-copy{left:1.25rem;right:1.25rem;bottom:6rem;max-width:none}
+      @media(max-width:767px){.paridhan-hero-copy{left:1.25rem;right:1.25rem;bottom:7rem;max-width:none}
         .paridhan-hero-heading{font-size:2.35rem}.paridhan-hero-sub{font-size:.92rem;max-width:18rem}
         .paridhan-hero-btn{padding:.78rem 1.25rem}.paridhan-hero-tags{gap:.9rem;font-size:.64rem}}
     </style>`);
