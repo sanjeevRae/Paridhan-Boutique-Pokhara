@@ -76,8 +76,10 @@ function editorial($: CheerioAPI) {
       frame.html(`<img class="hero__still" src="${src}" alt="${alt}" width="${mobile ? 608 : 1920}" height="1080" fetchpriority="high">`);
     });
     $("head").append(`<style>
-      .paridhan-hero-wrap{position:relative}
-      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:9.5rem;z-index:5;color:#fff;max-width:32rem;animation:paridhanHeroIn 1s ease both}
+      .paridhan-hero-wrap{position:relative;height:calc(100svh - 2.5rem);min-height:36rem;overflow:hidden;margin-top:-4.625rem}
+      .paridhan-hero-wrap .hero--top-page,.paridhan-hero-wrap .hero__video{height:100%}
+      .paridhan-hero-wrap .hero__still{height:100%!important;aspect-ratio:auto!important;object-position:center 28%}
+      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:6.6rem;z-index:5;color:#fff;max-width:32rem;animation:paridhanHeroIn 1s ease both}
       @keyframes paridhanHeroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
       .paridhan-hero-copy::before{content:"";position:absolute;inset:-4rem -6rem -2.5rem -3.5rem;background:radial-gradient(ellipse 90% 90% at 18% 78%,rgba(20,5,8,.66),rgba(20,5,8,.30) 52%,transparent 78%);z-index:-1;pointer-events:none}
       .paridhan-hero-eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;margin:0 0 1rem;color:#f3d9a4}
@@ -89,12 +91,21 @@ function editorial($: CheerioAPI) {
       .paridhan-hero-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.9rem;border-radius:999px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;background:linear-gradient(135deg,#b91c2e,#7f1020);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
       .paridhan-hero-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.42)}
       .paridhan-hero-btn--ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(8px)}
-      .paridhan-hero-tags{display:flex;gap:1.4rem;margin-top:1.5rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
-      .paridhan-hero-tags span{display:flex;align-items:center;gap:.5rem}
-      .paridhan-hero-tags span::before{content:"";width:.38rem;height:.38rem;border-radius:50%;background:#d9a441}
-      @media(max-width:767px){.paridhan-hero-copy{left:1.25rem;right:1.25rem;bottom:7rem;max-width:none}
+      .paridhan-hero-progress{display:flex;align-items:center;gap:.9rem;margin-top:1.7rem;font-size:.72rem;letter-spacing:.2em;color:rgba(255,255,255,.9)}
+      .paridhan-hero-progress i{display:block;height:2px;width:3.2rem;background:rgba(255,255,255,.35)}
+      .paridhan-hero-progress i:first-of-type{background:#d9a441}
+      .paridhan-hero-tags{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+      .paridhan-hero-tags span{padding:.45rem .9rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(20,5,8,.35);backdrop-filter:blur(6px);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+      .paridhan-hero-card{position:absolute;right:3rem;bottom:4.2rem;z-index:5;width:19.5rem;padding:1.3rem 1.3rem 1.1rem;border-radius:1rem;background:rgba(28,10,12,.55);border:1px solid rgba(243,217,164,.35);backdrop-filter:blur(14px);color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.4);animation:paridhanHeroIn 1s .15s ease both}
+      .paridhan-hero-card h2{font-family:Panama,Georgia,serif;font-weight:400;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin:0 0 .35rem}
+      .paridhan-hero-card p{text-align:center;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#f3d9a4;margin:0 0 1rem}
+      .paridhan-hero-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+      .paridhan-hero-thumbs a{color:#fff;text-decoration:none;text-align:center;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
+      .paridhan-hero-thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.55rem;display:block;margin-bottom:.45rem}
+      .paridhan-hero-view{display:block;text-align:center;margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.22);color:#f3d9a4;text-decoration:none;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase}
+      @media(max-width:767px){.paridhan-hero-copy{left:1.25rem;right:1.25rem;bottom:4.8rem;max-width:none}
         .paridhan-hero-heading{font-size:2.35rem}.paridhan-hero-sub{font-size:.92rem;max-width:18rem}
-        .paridhan-hero-btn{padding:.78rem 1.25rem}.paridhan-hero-tags{gap:.9rem;font-size:.64rem}}
+        .paridhan-hero-btn{padding:.78rem 1.25rem}.paridhan-hero-card{display:none}.paridhan-hero-progress{display:none}}
     </style>`);
     $(".hero--top-page").first().parent().addClass("paridhan-hero-wrap").append(`<div class="paridhan-hero-copy">
       <p class="paridhan-hero-eyebrow">Paridhan Boutique Pokhara</p>
@@ -104,8 +115,19 @@ function editorial($: CheerioAPI) {
         <a class="paridhan-hero-btn" href="${collectionPath}">Shop Collection <span aria-hidden="true">&rarr;</span></a>
         <a class="paridhan-hero-btn paridhan-hero-btn--ghost" href="${boutiqueContact.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
       </div>
-      <div class="paridhan-hero-tags"><span>Saree</span><span>Lenga</span><span>Traditional</span></div>
-    </div>`);
+      <div class="paridhan-hero-progress"><span>01 / 04</span><i></i><i></i><i></i></div>
+      <div class="paridhan-hero-tags"><span>Couture Lehengas</span><span>Heritage Sarees</span><span>Bridal Trousseau</span></div>
+    </div>
+    <aside class="paridhan-hero-card">
+      <h2>New Bridal Edit</h2>
+      <p>Explore the Collection</p>
+      <div class="paridhan-hero-thumbs">
+        <a href="${piecePath(scarlet)}"><img src="/editorial/lenga-1.webp" alt="Red Lenga Set">Lehengas</a>
+        <a href="${piecePath(ivory)}"><img src="/editorial/saree-1.webp" alt="Saree Set">Sarees</a>
+        <a href="${piecePath(redGold)}"><img src="/editorial/newari-1.webp" alt="Traditional Newari Dress">Traditional</a>
+      </div>
+      <a class="paridhan-hero-view" href="${collectionPath}">View Edit &rarr;</a>
+    </aside>`);
   }
   const images = [
     ["#block-magazine_RncchR", "saree-6", ivory],

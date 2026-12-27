@@ -134,7 +134,7 @@ try {
     await still.waitFor();
     await still.evaluate((img) => img.decode());
     assert.equal(await still.getAttribute("src"), mobile ? "/editorial/hero-mobile.jpg" : "/editorial/hero-desktop.jpg");
-    assert.equal(await page.locator(".hero--top-page").evaluate((el) => el.offsetHeight), Math.round((width * 1080) / (mobile ? 608 : 1920)));
+    assert.ok(await page.locator(".hero--top-page").evaluate((el) => el.offsetHeight <= innerHeight));
     assert.deepEqual(clips, []);
     await page.waitForSelector(".main .section--products .swiper-initialized");
     const firstPath = product + pieces[0][0];
