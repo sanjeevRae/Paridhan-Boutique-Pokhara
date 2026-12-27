@@ -76,10 +76,11 @@ function editorial($: CheerioAPI) {
       frame.html(`<img class="hero__still" src="${src}" alt="${alt}" width="${mobile ? 608 : 1920}" height="1080" fetchpriority="high">`);
     });
     $("head").append(`<style>
+      .paridhan-hero-wrap .btn{display:none!important}
       .paridhan-hero-wrap{position:relative;height:calc(100svh - 2.5rem);min-height:36rem;overflow:hidden;margin-top:-4.625rem}
       .paridhan-hero-wrap .hero--top-page,.paridhan-hero-wrap .hero__video{height:100%}
-      .paridhan-hero-wrap .hero__still{height:100%!important;aspect-ratio:auto!important;object-position:center 28%}
-      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:6.6rem;z-index:5;color:#fff;max-width:32rem;animation:paridhanHeroIn 1s ease both}
+      .paridhan-hero-wrap .hero__still{position:absolute;inset:0;width:100%;height:100%!important;aspect-ratio:auto!important;object-position:center 28%}
+      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:4.4rem;z-index:5;color:#fff;max-width:32rem;animation:paridhanHeroIn 1s ease both}
       @keyframes paridhanHeroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
       .paridhan-hero-copy::before{content:"";position:absolute;inset:-4rem -6rem -2.5rem -3.5rem;background:radial-gradient(ellipse 90% 90% at 18% 78%,rgba(20,5,8,.66),rgba(20,5,8,.30) 52%,transparent 78%);z-index:-1;pointer-events:none}
       .paridhan-hero-eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;margin:0 0 1rem;color:#f3d9a4}
@@ -96,7 +97,7 @@ function editorial($: CheerioAPI) {
       .paridhan-hero-progress i:first-of-type{background:#d9a441}
       .paridhan-hero-tags{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
       .paridhan-hero-tags span{padding:.45rem .9rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(20,5,8,.35);backdrop-filter:blur(6px);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.92)}
-      .paridhan-hero-card{position:absolute;right:3rem;bottom:4.2rem;z-index:5;width:19.5rem;padding:1.3rem 1.3rem 1.1rem;border-radius:1rem;background:rgba(28,10,12,.55);border:1px solid rgba(243,217,164,.35);backdrop-filter:blur(14px);color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.4);animation:paridhanHeroIn 1s .15s ease both}
+      .paridhan-hero-card{position:absolute;right:3rem;bottom:2.4rem;z-index:5;width:19.5rem;padding:1.3rem 1.3rem 1.1rem;border-radius:1rem;background:rgba(28,10,12,.55);border:1px solid rgba(243,217,164,.35);backdrop-filter:blur(14px);color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.4);animation:paridhanHeroIn 1s .15s ease both}
       .paridhan-hero-card h2{font-family:Panama,Georgia,serif;font-weight:400;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin:0 0 .35rem}
       .paridhan-hero-card p{text-align:center;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#f3d9a4;margin:0 0 1rem}
       .paridhan-hero-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
@@ -107,6 +108,8 @@ function editorial($: CheerioAPI) {
         .paridhan-hero-heading{font-size:2.35rem}.paridhan-hero-sub{font-size:.92rem;max-width:18rem}
         .paridhan-hero-btn{padding:.78rem 1.25rem}.paridhan-hero-card{display:none}.paridhan-hero-progress{display:none}}
     </style>`);
+    $("p").filter((_, el) => /subscribe to our newsletter|delivery across nepal|extended returns/i.test($(el).text()))
+      .text("Bridal & Designer Wear in Pokhara");
     $(".hero--top-page").first().parent().addClass("paridhan-hero-wrap").append(`<div class="paridhan-hero-copy">
       <p class="paridhan-hero-eyebrow">Paridhan Boutique Pokhara</p>
       <h1 class="paridhan-hero-heading">Bridal &amp; <em>Designer</em> Wear</h1>
