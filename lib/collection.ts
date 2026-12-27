@@ -77,26 +77,34 @@ function editorial($: CheerioAPI) {
     });
     $("head").append(`<style>
       .paridhan-hero-wrap{position:relative}
-      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:7rem;z-index:5;color:#fff;max-width:30rem;text-shadow:0 2px 18px rgba(0,0,0,.55)}
-      .paridhan-hero-copy::before{content:"";position:absolute;inset:-3rem -4rem -2rem -3.5rem;background:radial-gradient(ellipse at bottom left,rgba(0,0,0,.45),transparent 70%);z-index:-1;pointer-events:none}
-      .paridhan-hero-eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;margin:0 0 .7rem}
-      .paridhan-hero-heading{font-family:Panama,Georgia,serif;font-size:3.4rem;line-height:1.05;font-weight:400;margin:0 0 .8rem;text-transform:uppercase}
-      .paridhan-hero-sub{font-size:1rem;line-height:1.55;margin:0 0 1.4rem;max-width:24rem}
-      .paridhan-hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
-      .paridhan-hero-btn{display:inline-block;padding:.85rem 1.7rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;background:#fff;color:#111}
-      .paridhan-hero-btn--ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85)}
-      @media(max-width:767px){.paridhan-hero-copy{left:1.25rem;right:1.25rem;bottom:5rem;max-width:none}
-        .paridhan-hero-heading{font-size:2rem}.paridhan-hero-sub{font-size:.9rem;max-width:17rem}
-        .paridhan-hero-btn{padding:.7rem 1.1rem}}
+      .paridhan-hero-copy{position:absolute;left:3.5rem;bottom:6.2rem;z-index:5;color:#fff;max-width:32rem;animation:paridhanHeroIn 1s ease both}
+      @keyframes paridhanHeroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+      .paridhan-hero-copy::before{content:"";position:absolute;inset:-4rem -6rem -2.5rem -3.5rem;background:radial-gradient(ellipse 90% 90% at 18% 78%,rgba(20,5,8,.66),rgba(20,5,8,.30) 52%,transparent 78%);z-index:-1;pointer-events:none}
+      .paridhan-hero-eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;margin:0 0 1rem;color:#f3d9a4}
+      .paridhan-hero-eyebrow::before{content:"";width:2.6rem;height:1px;background:#d9a441}
+      .paridhan-hero-heading{font-family:Panama,Georgia,serif;font-size:4rem;line-height:.98;font-weight:400;margin:0 0 1rem;text-transform:uppercase;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+      .paridhan-hero-heading em{font-style:italic;text-transform:none;color:#f3d9a4}
+      .paridhan-hero-sub{font-size:1.02rem;line-height:1.6;margin:0 0 1.6rem;max-width:25rem;color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+      .paridhan-hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+      .paridhan-hero-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.9rem;border-radius:999px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;background:linear-gradient(135deg,#b91c2e,#7f1020);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+      .paridhan-hero-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.42)}
+      .paridhan-hero-btn--ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(8px)}
+      .paridhan-hero-tags{display:flex;gap:1.4rem;margin-top:1.5rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+      .paridhan-hero-tags span{display:flex;align-items:center;gap:.5rem}
+      .paridhan-hero-tags span::before{content:"";width:.38rem;height:.38rem;border-radius:50%;background:#d9a441}
+      @media(max-width:767px){.paridhan-hero-copy{left:1.25rem;right:1.25rem;bottom:4.6rem;max-width:none}
+        .paridhan-hero-heading{font-size:2.35rem}.paridhan-hero-sub{font-size:.92rem;max-width:18rem}
+        .paridhan-hero-btn{padding:.78rem 1.25rem}.paridhan-hero-tags{gap:.9rem;font-size:.64rem}}
     </style>`);
     $(".hero--top-page").first().parent().addClass("paridhan-hero-wrap").append(`<div class="paridhan-hero-copy">
       <p class="paridhan-hero-eyebrow">Paridhan Boutique Pokhara</p>
-      <h1 class="paridhan-hero-heading">Bridal &amp; Designer Wear</h1>
+      <h1 class="paridhan-hero-heading">Bridal &amp; <em>Designer</em> Wear</h1>
       <p class="paridhan-hero-sub">Saree, Lenga and Traditional Dress, made for your special day.</p>
       <div class="paridhan-hero-actions">
-        <a class="paridhan-hero-btn" href="${collectionPath}">Shop Collection</a>
+        <a class="paridhan-hero-btn" href="${collectionPath}">Shop Collection <span aria-hidden="true">&rarr;</span></a>
         <a class="paridhan-hero-btn paridhan-hero-btn--ghost" href="${boutiqueContact.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
       </div>
+      <div class="paridhan-hero-tags"><span>Saree</span><span>Lenga</span><span>Traditional</span></div>
     </div>`);
   }
   const images = [
